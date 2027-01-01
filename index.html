@@ -1239,7 +1239,7 @@ svg.chart .hit{fill:transparent;cursor:pointer}
 .ai-item-date{font-size:11.5px;color:var(--muted);font-weight:600}
 .ai-item-txt{font-size:12.5px;color:var(--ink-2);line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
 
-/* ---------- 주간 메모 (집회 예습 · 가족 숭배) ---------- */
+/* ---------- 주간 메모 (집회 준비 · 가족 숭배) ---------- */
 .wk-memo{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
 .wk-memo label{font-size:12px;font-weight:800;color:var(--ink-2)}
 .wk-memo textarea{width:100%;min-height:72px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px 12px;font-size:14.5px;line-height:1.6;resize:vertical;outline:none}
@@ -3677,6 +3677,84 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
   }
 }
 </style>
+<style id="v610-style">
+/* =====================================================================
+ * v6.1.0 · 지원그룹 — 3개 생활실 한눈에 보기 (보드형 3열) + 주간 루틴 정리
+ *   · ≥900px: 3개 생활실 동일 3열 (repeat(3,minmax(0,1fr)) · gap 12px · align-items:start)
+ *   · 680~899px: 2열 보드 · <680px: 생활실 바로가기 칩 + 1열 스택
+ *   · JW Library 톤: 헤어라인 1px · 라운드 12px · 그림자 없음 · 기능·저장 데이터 변경 0
+ * ===================================================================== */
+.rb-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;align-items:start}
+.card.rb-card{display:flex;flex-direction:column;gap:0;min-width:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:none;overflow:hidden;scroll-margin-top:76px;transition:border-color .18s ease,box-shadow .18s ease}
+.card.rb-card.rb-flash{border-color:var(--accent);box-shadow:0 0 0 2px var(--focus)}
+.rb-head{display:flex;flex-direction:column;min-width:0;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.rb-head-top{display:flex;align-items:center;gap:6px;min-width:0;padding:4px 8px 2px 10px}
+.rb-open{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;min-height:44px;padding:0 4px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left}
+.rb-open:active{background:var(--surface-3)}
+.rb-name{font-size:16.5px;font-weight:800;letter-spacing:-.025em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-count{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rb-go{font-size:16px;font-weight:800;color:var(--accent);line-height:1;flex:0 0 auto}
+.rb-hdday{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rb-hdday.far{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.rb-hdday.soon{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(134,90,0,.28)}
+.rb-hdday.past{background:var(--danger-soft);color:var(--danger);border:1px solid rgba(166,58,58,.25)}
+.rb-tools{display:flex;align-items:center;gap:4px;min-width:0;padding:0 4px 3px 12px}
+.rb-sub{flex:1 1 auto;display:flex;flex-direction:column;gap:1px;min-width:0;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rb-sub-i{display:flex;align-items:baseline;gap:4px;min-width:0;flex-wrap:wrap}
+.rb-sub-k{font-size:10.5px;font-weight:800;color:var(--faint);letter-spacing:.02em;flex:0 0 auto}
+.rb-sub b{font-weight:700;color:var(--ink-2);overflow-wrap:anywhere}
+.rb-none{color:var(--faint);font-weight:600}
+.rb-acts{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.rb-act{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink-2);line-height:1}
+.rb-act .ic-svg{width:18px;height:18px}
+.rb-act:active{background:var(--surface-3)}
+.rb-plus{font-size:17px;font-weight:700;line-height:1}
+.rb-list{display:flex;flex-direction:column;min-width:0}
+.rb-mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;width:100%;min-height:44px;padding:5px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left}
+.rb-mrow:last-child{border-bottom:0}
+.rb-mrow:active{background:var(--accent-soft)}
+.rb-mname{min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-.015em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-mdate{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rb-mdday{font-size:10.5px;font-weight:800;padding:2px 5px;border-radius:5px;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.rb-mdday.far{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.rb-mdday.soon{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(134,90,0,.28)}
+.rb-mdday.past{background:var(--danger-soft);color:var(--danger);border:1px solid rgba(166,58,58,.25)}
+[data-theme="dark"] .rb-hdday.soon,[data-theme="dark"] .rb-mdday.soon{color:#F3CE7F;background:rgba(230,181,94,.14);border-color:rgba(230,181,94,.32)}
+[data-theme="dark"] .rb-hdday.past,[data-theme="dark"] .rb-mdday.past{color:#F5A6A6;background:rgba(220,90,90,.16);border-color:rgba(220,90,90,.32)}
+.rb-empty{padding:14px 12px;font-size:12.5px;color:var(--faint)}
+.rb-worship{display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px 12px 10px;border-top:1px solid var(--line);background:var(--surface-2);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rb-wk-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;flex-wrap:wrap}
+.rb-wk-title{font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.rb-wk-cycle{font-size:11px;font-weight:600;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.rb-wk-next{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.rb-wk-next b{font-weight:700;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.rb-wk-next .dday{font-size:10px;padding:1px 5px}
+.rb-wk-memo{font-size:11.5px;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rb-chips{display:none;gap:6px;min-width:0}
+.rb-chip{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0;min-height:50px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-align:left}
+.rb-chip:active{background:var(--surface-2);transform:scale(.98)}
+.rb-chip-name{font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-chip-meta{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.rb-chip-n{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.rb-chip-d{font-size:10px;font-weight:800;color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:1px 4px;white-space:nowrap}
+@media(max-width:679px){
+  .rb-chips{display:flex}
+}
+@media(min-width:680px){
+  .rb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(min-width:900px){
+  .rb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .rb-head-top{padding:4px 6px 2px 8px}
+  .rb-tools{padding:0 4px 3px 10px}
+  .rb-name{font-size:15.5px}
+  .rb-mrow{padding:5px 10px;gap:5px}
+  .rb-mname{font-size:14px}
+  .rb-mdate{font-size:11px}
+  .rb-mdday{min-width:42px;padding:2px 4px}
+  .rb-worship{padding:7px 10px 9px}
+}
+</style>
 
 </head>
 <body>
@@ -3698,7 +3776,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
         <button type="button" class="top-btn" id="railReload" aria-label="저장 후 새로고침"><span class="ic" data-ic="reload" aria-hidden="true"></span><span>새로고침</span></button>
         <button type="button" class="top-btn" id="railTheme" aria-label="다크 테마로 바꾸기"><span class="ic" data-ic="moon" aria-hidden="true"></span><span>다크</span></button>
       </div>
-      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.0.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
+      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.1.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
     </div>
   </aside>
 
@@ -3717,7 +3795,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
       </div>
     </header>
     <main class="view" id="view" tabindex="-1"></main>
-    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.0.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
+    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.1.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
   </div>
 
   <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
@@ -3748,7 +3826,7 @@ const APP_CONFIG = {
   appName: '영적 스케줄',
   tagline: '영적 스케줄 · 파이오니아·장로 대시보드',
   motto: '하나님의 뜻을 행하는 사람은 영원히 남아 있습니다',
-  version: '6.0.0',
+  version: '6.1.0',
   backupSchema: 'spiritual-schedule',
   backupVersion: 2,
   defaultGoalMin: 50 * 60,            // 50시간 (정규 파이오니아 기본값)
@@ -3893,13 +3971,14 @@ const TAXONOMY = {
    *          저장 키는 mid 그대로 쓰고, 예전에 we로 체크해 둔 날은 habitChecked()가 OR로 읽는다. we는 이제 쓰지 않는다.
    *          사용자 순서는 ss_habit_order에 저장되고, 이 배열은 키가 빠졌을 때의 기본값입니다. k(저장 필드)는 그대로.
    * v5.2.5 · '개인 연구/묵상' → '개인 연구' · '동영상 시청 · 1시간' → '동영상 · 1개'
-   *          '가족 숭배'는 onlyWeekday: 1 (월요일) 전용 — 다른 요일은 칸 비활성·신규 체크 불가, 주간 분모에서도 월요일 칸만 셈 */
+   *          '가족 숭배'는 onlyWeekday: 1 (월요일) 전용 — 다른 요일은 칸 비활성·신규 체크 불가, 주간 분모에서도 월요일 칸만 셈
+   * v6.1.0 · '집회 예습(mid)' 항목을 루틴에서 제외 (루틴 5종: 가족 숭배·성경 읽기·집회 준비·개인 연구·동영상)
+   *          저장된 옛 mid·we 값은 지우지 않고 그대로 보존(복원·내보내기 호환). 화면·분모에서만 제외 — 주간 분모 4종×7일 + 월요일 1 = 29 */
   studyHabits: [
     { k: 'family', label: '가족 숭배',        icon: '🏡', onlyWeekday: 1 },
     { k: 'read',   label: '성경 읽기',        icon: '📖' },
     { k: 'meet',   label: '집회 준비',        icon: '📝' },
     { k: 'study',  label: '개인 연구',        icon: '🕯️' },
-    { k: 'mid',    label: '집회 예습',        icon: '📗' },
     { k: 'video',  label: '동영상',           icon: '🎬', extra: '1개' }
   ],
   /* 신권 교육 분류 — 모두 동일한 6단계 연설 준비 체크리스트 사용 */
@@ -6460,10 +6539,74 @@ function renderBroRoom(roomId, all, rooms) {
   </div>`;
 }
 
+/* ---------- v6.1.0 · 생활실 보드 카드 (3개 생활실 한눈에 보기) ---------- */
+function roomBoardHtml(room) {
+  const r = roomFields(room);
+  const members = roomMembersOf(room.id);
+  const total = members.length;
+  const rel = roomUpcomingRelease(members);
+  const nxt = roomNextVisit(members);
+  const sorted = members.slice().sort((a, b) => {
+    const da = broReleaseDate(a.f) || '9999-99-99', db = broReleaseDate(b.f) || '9999-99-99';
+    return da.localeCompare(db) || String(a.f.name).localeCompare(String(b.f.name), 'ko');
+  });
+  const ddayCls = ri => ri.cls === 'past' ? 'past' : (ri.cls === 'soon' ? 'soon' : 'far');
+  const rows = sorted.map(m => {
+    const f = m.f;
+    const ri = broReleaseInfo(f);
+    const right = ri.date
+      ? '<span class="rb-mdate">' + esc(ri.date) + '</span><span class="rb-mdday ' + ddayCls(ri) + '">' + esc(ri.dday) + '</span>'
+      : '<span class="rb-mdate rb-none">소집해제일 미기재</span>';
+    return '<button type="button" class="rb-mrow" data-act="bro-open" data-id="' + esc(m.id) + '" aria-label="' + esc(f.name) + ' 프로필 보기' + (ri.date ? ' · 소집해제 ' + esc(ri.date) + ' (' + esc(ri.dday) + ')' : '') + '">'
+      + '<span class="rb-mname">' + esc(f.name) + '</span>' + right + '</button>';
+  }).join('');
+  const relBadge = rel
+    ? '<span class="rb-hdday ' + ddayCls(rel.ri) + '" title="가장 임박한 소집해제 ' + esc(rel.name) + ' · ' + esc(rel.date) + '">' + esc(rel.ri.dday) + '</span>'
+    : '';
+  const sub = '<div class="rb-sub">'
+    + '<span class="rb-sub-i"><span class="rb-sub-k">해제</span>' + (rel ? '<b>' + esc(rel.name) + '</b> · ' + esc(rel.date) : '<b class="rb-none">미기재</b>') + '</span>'
+    + '<span class="rb-sub-i"><span class="rb-sub-k">방문</span>' + (nxt ? '<b>' + esc(nxt.name) + '</b> · ' + esc(nxt.date) : '<b class="rb-none">예정 없음</b>') + '</span>'
+    + '</div>';
+  const wkCycle = [r.worshipCycle, r.worshipDay].filter(Boolean).join(' · ');
+  const wk = '<div class="rb-worship">'
+    + '<div class="rb-wk-head"><span class="rb-wk-title">📖 가족 숭배</span><span class="rb-wk-cycle">' + (wkCycle ? esc(wkCycle) : '미정') + '</span></div>'
+    + '<div class="rb-wk-next"><span>다음 예정</span><b>' + (r.worshipNext ? esc(r.worshipNext) + ' ' + roomDdayHtml(r.worshipNext) : '미정') + '</b></div>'
+    + (r.worshipMemo ? '<div class="rb-wk-memo" title="' + esc(r.worshipMemo) + '">' + esc(r.worshipMemo) + '</div>' : '')
+    + '</div>';
+  return '<section class="card rb-card" id="rb-' + esc(room.id) + '" data-room-id="' + esc(room.id) + '" aria-label="' + esc(r.label) + ' 생활실">'
+    + '<header class="rb-head">'
+    +   '<div class="rb-head-top">'
+    +     '<button type="button" class="rb-open" data-act="bro-open-room" data-id="' + esc(room.id) + '" aria-label="' + esc(r.label) + ' · ' + total + '명 · 생활실 페이지 열기">'
+    +       '<span class="rb-name">' + esc(r.label) + '</span><span class="rb-count">' + total + '명</span><span class="rb-go" aria-hidden="true">›</span></button>'
+    +     relBadge
+    +   '</div>'
+    +   '<div class="rb-tools">'
+    +     sub
+    +     '<div class="rb-acts">'
+    +       '<button type="button" class="rb-act" data-act="room-edit" data-id="' + esc(room.id) + '" aria-label="' + esc(r.label) + ' 정보 수정 · 가족 숭배 계획" title="생활실 정보 · 가족 숭배 수정">' + svgIcon('pencil', 'ic-sm') + '</button>'
+    +       '<button type="button" class="rb-act" data-act="bro-add" data-room="' + esc(room.id) + '" aria-label="' + esc(r.label) + '에 형제 추가" title="형제 추가"><span class="rb-plus" aria-hidden="true">＋</span></button>'
+    +     '</div>'
+    +   '</div>'
+    + '</header>'
+    + '<div class="rb-list" role="group" aria-label="' + esc(r.label) + ' 형제 ' + total + '명">' + (rows || '<div class="rb-empty">등록된 형제가 없어요.</div>') + '</div>'
+    + wk + '</section>';
+}
+
 /* ---------- Level 1 · 생활실 선택 + 전체 형제 빠른 보기 ---------- */
 function renderBroLevel1(all, rooms) {
   const fields = all.map(broFields);
   const soonN = fields.filter(f => { const ri = broReleaseInfo(f); return ri.n != null && ri.n >= 0 && ri.n <= 90; }).length;
+  const chips = rooms.length
+    ? '<nav class="rb-chips" aria-label="생활실 바로가기">' + rooms.map(room => {
+        const r = roomFields(room);
+        const ms = roomMembersOf(room.id);
+        const rel = roomUpcomingRelease(ms);
+        return '<button type="button" class="rb-chip" data-act="bro-jump-room" data-id="' + esc(room.id) + '" aria-label="' + esc(r.label) + ' · ' + ms.length + '명 · 바로가기">'
+          + '<span class="rb-chip-name">' + esc(r.label) + '</span>'
+          + '<span class="rb-chip-meta"><span class="rb-chip-n">' + ms.length + '명</span>'
+          + (rel && rel.ri.cls === 'soon' ? '<span class="rb-chip-d">' + esc(rel.ri.dday) + '</span>' : '') + '</span></button>';
+      }).join('') + '</nav>'
+    : '';
   return `
   <div class="view-sec view-bro">
     <header class="sec-head">
@@ -6476,7 +6619,8 @@ function renderBroLevel1(all, rooms) {
         <button type="button" class="btn" data-act="bro-add">＋ 형제 추가</button>
       </div>
     </header>
-    <div class="room-grid" aria-label="생활실 선택">${rooms.map(dormCardHtml).join('') || '<div class="card"><div class="empty">등록된 생활실이 없어요.</div></div>'}</div>
+    ${chips}
+    <div class="rb-grid" id="broBoard" aria-label="생활실 현황">${rooms.length ? rooms.map(roomBoardHtml).join('') : '<div class="card"><div class="empty">등록된 생활실이 없어요.</div></div>'}</div>
     <details class="bro-quick" data-keep="bro-quick">
       <summary>전체 형제 빠른 보기<span class="bq-n">${all.length}명</span></summary>
       <div class="bro-quick-body">
@@ -6494,7 +6638,7 @@ function renderBroLevel1(all, rooms) {
       <summary>도움말</summary>
       <div class="guide-body">
         <p class="guide-lead">🔒 ${esc(PRIVACY_HINT)}</p>
-        <p class="guide-lead">생활실 카드를 누르면 6명의 멤버와 가족 숭배 계획을 볼 수 있어요. 형제를 누르면 소집해제일·최근 양치는 방문·성구·조언을 한눈에 보는 프로필이 열립니다.</p>
+        <p class="guide-lead">생활실 카드에서 생활실별 형제와 소집해제일·가족 숭배 계획을 한눈에 볼 수 있어요. 카드의 생활실 이름을 누르면 생활실 페이지가 열리고, 형제를 누르면 소집해제일·최근 양치는 방문·성구·조언을 한눈에 보는 프로필이 열립니다.</p>
       </div>
     </details>
   </div>`;
@@ -6612,10 +6756,10 @@ function openRoomModal(id) {
   });
 }
 
-function openBroModal(id) {
+function openBroModal(id, presetRoomId) {
   const editing = id ? getItem('brother', id) : null;
   const f = editing ? broFields(editing) : {
-    name: '', roomId: (roomList()[0] || {}).id || '', role: '대체복무', status: '활동 중', freq: 14, last: '',
+    name: '', roomId: presetRoomId || (roomList()[0] || {}).id || '', role: '대체복무', status: '활동 중', freq: 14, last: '',
     memory: '', visitLast: '', visitNext: '', visitHeard: '', visitVerse: '', visitFollow: ''
   };
   const rooms = roomList();
@@ -7363,7 +7507,8 @@ function habitOf(date) {
   return (h && typeof h === 'object') ? h : {};
 }
 /* v5.2.4 · 집회 예습 통합 호환: 저장 키는 mid 하나만 쓰고, 예전에 we로 체크해 둔 날도 '집회 예습' 체크로 읽는다.
-   호출하는 쪽이 습관 키(hb.k)마다 한 번씩만 부르므로 mid·we가 둘 다 true여도 하루 한 번만 센다. */
+   v6.1.0 · '집회 예습'은 루틴에서 제외 — 아래 mid/we 호환 읽기는 옛 백업을 복원했을 때를 위한 보존용이며
+   활성 습관 목록(studyHabits)에 mid가 없으므로 화면·집계에는 잡히지 않는다. 저장된 값은 지우지 않는다. */
 function habitChecked(h, k) {
   if (!h) return false;
   if (k === 'mid') return !!(h.mid || h.we);
@@ -7481,12 +7626,12 @@ function weekHabitHtml() {
   }).join('');
   const wkMemo = getRaw(KEYS.wkNote(wkKey)) || '';
   const wkTotal = dates.reduce((a, d) => a + TAXONOMY.studyHabits.filter(hb => habitChecked(hmap[d], hb.k)).length, 0);
-  /* v5.2.5 · 요일 전용(가족 숭배=월요일)은 그 창의 월요일 칸만 분모에 넣는다 → 5종×7일 + 월요일 1 = 36 */
+  /* v5.2.5 · 요일 전용(가족 숭배=월요일)은 그 창의 월요일 칸만 분모에 넣는다 → v6.1.0 4종×7일 + 월요일 1 = 29 */
   const wkMax = dates.reduce((a, d) => a + TAXONOMY.studyHabits.filter(hb => habitAllowedOn(hb, d)).length, 0);
 
   return '<section class="card habit-card" aria-label="개인 연구 7일 루틴">'
     + '<div class="habit-head">'
-    +   '<div><h2 class="card-title">🌱 주간 성서 읽기 · 집회 예습 루틴</h2><p class="card-sub">' + (atToday ? '오늘부터 7일 · ' : '지난 기록 · ') + rangeLabel + ' · ' + wkTotal + ' / ' + wkMax + '회</p></div>'
+    +   '<div><h2 class="card-title">🌱 주간 성서 읽기 · 집회 준비 루틴</h2><p class="card-sub">' + (atToday ? '오늘부터 7일 · ' : '지난 기록 · ') + rangeLabel + ' · ' + wkTotal + ' / ' + wkMax + '회</p></div>'
     +   '<div class="week-nav">'
     +     '<button type="button" class="icon-btn" data-act="week-prev" aria-label="이전 7일"' + (atFirst ? ' disabled' : '') + '>◀</button>'
     +     '<button type="button" class="icon-btn" data-act="week-next" aria-label="다음 7일"' + (atToday ? ' disabled' : '') + '>▶</button>'
@@ -7494,8 +7639,8 @@ function weekHabitHtml() {
     + '</div>'
     + (atToday ? '' : '<div class="week-back"><button type="button" class="link-btn" data-act="week-now">오늘로 돌아가기</button></div>')
     + '<div class="habit-list">' + rows + '</div>'
-    + '<div class="wk-memo"><label for="wkMemoInput">이번 주 집회 예습 · 가족 숭배 메모</label>'
-    +   '<textarea id="wkMemoInput" data-wknote="' + wkKey + '" rows="2" maxlength="1000" placeholder="집회에서 미리 읽을 성구와 핵심점, 가족 숭배에서 나눌 내용을 적어 두세요." aria-label="이번 주 집회 예습 · 가족 숭배 메모">' + esc(wkMemo) + '</textarea></div>'
+    + '<div class="wk-memo"><label for="wkMemoInput">이번 주 집회 준비 · 가족 숭배 메모</label>'
+    +   '<textarea id="wkMemoInput" data-wknote="' + wkKey + '" rows="2" maxlength="1000" placeholder="집회 준비로 읽을 성구와 핵심점, 가족 숭배에서 나눌 내용을 적어 두세요." aria-label="이번 주 집회 준비 · 가족 숭배 메모">' + esc(wkMemo) + '</textarea></div>'
     + '</section>';
 }
 
@@ -9993,7 +10138,7 @@ function reportText(ym) {
   L.push('🔄 재방문 ' + r.revisitN + '건 · 성서연구 ' + r.studyN + '건 / 월 목표 ' + r.studyGoalN + '건' + (r.studyGoalN > 0 ? ' (' + Math.round(r.studyN / r.studyGoalN * 100) + '%)' : ''));
   L.push('🐑 양치는 방문: ' + r.visitTimes + '건 · 대상 ' + r.visitSeenN + '명');
   L.push('🏛️ 지원그룹 확인·방문: 확인·방문 ' + r.broContacted + '명 / 전체 ' + r.broTotal + '명 · 방문 ' + r.broVisits + '건');
-  L.push('📚 개인연구 꾸준함: 성경 읽기 ' + r.habitCounts.read + '일 · 집회 예습 ' + r.habitCounts.mid + '일 · 가족 숭배 ' + r.habitCounts.family + '회 · 개인 연구 ' + r.habitCounts.study + '일 · 기록한 주 ' + r.weeksActive + '/' + r.weeksTotal + '주 · 연구 노트 ' + r.studyNotes + '편');
+  L.push('📚 개인연구 꾸준함: 성경 읽기 ' + r.habitCounts.read + '일 · 집회 준비 ' + r.habitCounts.meet + '일 · 가족 숭배 ' + r.habitCounts.family + '회 · 개인 연구 ' + r.habitCounts.study + '일 · 기록한 주 ' + r.weeksActive + '/' + r.weeksTotal + '주 · 연구 노트 ' + r.studyNotes + '편');
   L.push('✅ 완료한 할 일 ' + r.tasksDone + '건 · 연설 완료 ' + r.talksDone + '편' + (r.talksMonth ? ' (이달 연설 ' + r.talksMonth + '편)' : '') + ' · 저녁 감사 메모 ' + r.eveningN + '건');
   L.push('🌅 감사일기 작성일 ' + r.gratitudeDays + '일 (하루 일기 ' + r.journalDays + '일 · 일기 본문 ' + r.journalNoteDays + '일)');
   L.push('🗂️ 내 업무: 완료 ' + r.mwDoneThis + '건 · 남은 일 ' + r.mwOpen + '건 (전체 ' + r.mwTotal + '건 · 이 달 추가 ' + r.mwCreatedThis + '건 · 예시 제외)');
@@ -10015,7 +10160,7 @@ function reportBodyHtml(ym) {
     row('🔄', '재방문 · 성서연구', '재방문 ' + r.revisitN + '건 · 성서연구 ' + r.studyN + '건', '성서연구 월 목표 ' + r.studyGoalN + '건' + (r.studyGoalN > 0 ? ' · 달성률 ' + Math.round(r.studyN / r.studyGoalN * 100) + '%' : ' · 목표 미설정')),
     row('🐑', '양치는 방문', r.visitTimes + '건', '방문한 대상 ' + r.visitSeenN + '명'),
     row('🏛️', '지원그룹 확인 · 방문', '확인·방문 ' + r.broContacted + '명 / ' + r.broTotal + '명', '방문 기록 ' + r.broVisits + '건 · ' + r.roomTotal + '개 방'),
-    row('📚', '개인연구 · 집회 예습 · 가족 숭배', '기록한 주 ' + r.weeksActive + ' / ' + r.weeksTotal + '주 · ' + r.habitDays + '일', '성경 읽기 ' + hc.read + '일 · 집회 예습 ' + hc.mid + '일 · 가족 숭배 ' + hc.family + '회 · 개인 연구 ' + hc.study + '일 · 동영상 ' + hc.video + '일 · 연구 노트 ' + r.studyNotes + '편'),
+    row('📚', '개인연구 · 집회 준비 · 가족 숭배', '기록한 주 ' + r.weeksActive + ' / ' + r.weeksTotal + '주 · ' + r.habitDays + '일', '성경 읽기 ' + hc.read + '일 · 집회 준비 ' + hc.meet + '일 · 가족 숭배 ' + hc.family + '회 · 개인 연구 ' + hc.study + '일 · 동영상 ' + hc.video + '일 · 연구 노트 ' + r.studyNotes + '편'),
     row('✅', '완료한 일 · 연설 · 저녁 메모', '할 일 ' + r.tasksDone + '건 · 연설 완료 ' + r.talksDone + '편 · 저녁 메모 ' + r.eveningN + '건', '할 일 완료 ' + r.tasksDone + ' / ' + r.tasksAll + '건' + (r.talksMonth ? ' · 이달 발표 연설 ' + r.talksMonth + '편' : '') + ' · 감사 메모 ' + r.eveningN + '일'),
     row('🌅', '감사일기 작성일', r.gratitudeDays + '일', '하루 일기 ' + r.journalDays + '일 · 일기 본문 ' + r.journalNoteDays + '일 · 저녁 감사 메모 ' + r.eveningN + '일'),
     row('🗂️', '내 업무', '완료 ' + r.mwDoneThis + '건 · 남은 일 ' + r.mwOpen + '건', '전체 ' + r.mwTotal + '건 · 이 달 추가 ' + r.mwCreatedThis + '건 · 예시 항목 제외'),
@@ -10679,7 +10824,7 @@ function handleAction(el) {
     case 'visit-filter':   UI.visitFilter = v; render(); return true;
 
     /* section 4 · 교도소 지원 그룹 */
-    case 'bro-add':    openBroModal(); return true;
+    case 'bro-add':    openBroModal(undefined, el.dataset.room || ''); return true;
     case 'bro-edit':   openBroModal(id); return true;
     case 'bro-del':    deleteBro(id); return true;
     case 'bro-status': cycleBroStatus(id); return true;
@@ -10698,6 +10843,19 @@ function handleAction(el) {
       try { sessionStorage.removeItem('ss_ui_bro_room'); } catch (e) {}
       render(); window.scrollTo(0, 0); return true;
     case 'bro-open':        openBroProfile(id); return true;
+    case 'bro-jump-room': {
+      /* v6.1.0 · 모바일 생활실 칩 → 해당 생활실 카드로 부드럽게 이동 + 제목 버튼에 포커스 */
+      UI._refocus = null;
+      const target = document.getElementById('rb-' + id);
+      if (target) {
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
+        target.classList.add('rb-flash');
+        setTimeout(function () { target.classList.remove('rb-flash'); }, 900);
+        const headBtn = target.querySelector('.rb-open');
+        if (headBtn && typeof headBtn.focus === 'function') { try { headBtn.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      return true;
+    }
 
     /* section 5 · 신권 대회 · 신권 교육 */
     case 'memo-add':        openMemoModal(); return true;
@@ -12613,8 +12771,9 @@ const AR_FILTERS = [
   { k: 'study', label: '개인연구' },
   { k: 'svc',   label: '야외봉사' }
 ];
-/* v5.2.4 · '주중/주말 집회 예습'을 '집회 예습(mid)'으로 통합 → 5종(meet·video·study·mid·family). habitChecked()가 옛 we도 OR로 센다 */
-const AR_NONREAD_HABITS = ['meet', 'video', 'study', 'mid', 'family'];
+/* v5.2.4 · '주중/주말 집회 예습'을 '집회 예습(mid)'으로 통합 → 5종(meet·video·study·mid·family)
+   v6.1.0 · '집회 예습(mid)' 제외 → 4종(meet·video·study·family). 옛 mid·we 저장값은 읽지 않고 보존만 한다 */
+const AR_NONREAD_HABITS = ['meet', 'video', 'study', 'family'];
 let arWeeksCache = [];
 
 function arMd(d) { return (+d.slice(5, 7)) + '/' + (+d.slice(8, 10)); }
