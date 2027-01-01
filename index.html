@@ -407,17 +407,6 @@ body.dragging-on .t-handle{cursor:grabbing}
 .goal-line .warn-t{color:var(--warn)}
 .goal-edit{display:flex;justify-content:flex-end;margin-top:2px}
 
-.timer-card{display:flex;flex-direction:column;gap:10px}
-.timer-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.timer-digits{
-  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:40px;font-weight:700;letter-spacing:-.03em;
-  line-height:1.05;font-variant-numeric:tabular-nums;color:var(--ink);
-}
-.timer-digits.running{color:var(--accent-ink)}
-.timer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.timer-row .select{flex:1 1 120px;min-width:0;max-width:180px;font-size:14px}
-.timer-ctrls{display:flex;gap:6px;flex-wrap:wrap}
-
 .chart-card{display:flex;flex-direction:column;gap:6px}
 .chart-cap{font-size:12.5px;color:var(--muted);min-height:18px}
 .chart-cap b{color:var(--ink)}
@@ -539,6 +528,31 @@ svg.chart .hit{fill:transparent;cursor:pointer}
 .study-actions{display:flex;gap:6px;align-items:center;padding-top:2px}
 .study-actions .spacer{flex:1}
 .study-actions .icon-btn{background:transparent;border-color:transparent;width:40px;min-width:40px;flex-basis:40px;height:40px}
+
+/* ===== v6.2.0 · 개인연구 — 색인 큰 주제 필터 + 묵상거리 ===== */
+.idx-panel{display:flex;flex-direction:column;gap:10px}
+.idx-head,.idx-prompts-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.idx-src,.idx-count{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.idx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.idx-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;line-height:1;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.idx-chip:active{transform:scale(.97)}
+.idx-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.idx-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.idx-wol{min-height:44px}
+.idx-hint{flex:1 1 170px;min-width:0;font-size:11.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.idx-prompts{display:flex;flex-direction:column;gap:8px}
+.idx-prompts-head{padding:4px 2px 0}
+.idx-prompt-list{display:flex;flex-direction:column;gap:8px}
+.idx-prompt{display:flex;flex-direction:column;gap:6px;padding:14px}
+.idx-prompt-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.idx-prompt-ref{font-size:12.5px;font-weight:700;color:var(--accent-ink);overflow-wrap:anywhere}
+.idx-prompt-title{margin:0;font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.idx-prompt-q{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink-2);overflow-wrap:anywhere}
+.idx-prompt-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:2px}
+.idx-prompt-link{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:12.5px;font-weight:700;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong)}
+.idx-add{min-height:44px;padding:0 12px;font-size:12.5px;margin-left:auto}
+.idx-more{min-height:44px;font-size:13px}
+@media(max-width:380px){.idx-add{margin-left:0}}
 
 /* ---------- modal ---------- */
 #modalRoot{display:none}
@@ -696,7 +710,6 @@ svg.chart .hit{fill:transparent;cursor:pointer}
   .ov-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .ov-card.primary,.ov-card.span2{grid-column:auto}
   .ov-num{font-size:27px}
-  .timer-digits{font-size:52px}
   #toast{bottom:30px}
 }
 @media(max-width:600px){
@@ -706,7 +719,6 @@ svg.chart .hit{fill:transparent;cursor:pointer}
 }
 @media(max-width:380px){
   .goal-ring{width:108px;height:108px}
-  .timer-digits{font-size:34px}
   .top-btn{padding:0 9px}
   /* narrow phones: keep only the book icon + current section name in the top bar */
   .top-brand span:last-child{display:none}
@@ -874,8 +886,6 @@ svg.chart .hit{fill:transparent;cursor:pointer}
 .memo-card .dday,.talk-head .dday{font-size:11.5px}
 
 /* ---------- field service extras ---------- */
-.timer-state{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
-.timer-card .card-title{font-size:14.5px}
 .grow{flex:1 1 150px;min-width:0}
 .memo-grow{flex:1 1 130px;min-width:0}
 .num-field{
@@ -1091,7 +1101,7 @@ svg.chart .hit{fill:transparent;cursor:pointer}
 .guide-note{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted)}
 
 /* =====================================================================
- * v2.0 · 한눈에 보기 · 순회감독자 · 재방문 루틴 · AI 훈련 · 되돌리기
+ * v2.0 · 한눈에 보기 · 순회감독자 · 재방문 루틴 · 야외봉사 트레이닝 · 되돌리기
  * v2.1 · 프랭클린 우선순위(A/B/C · A1…) · 지난 미완료 이월 배너 · 원탭 → 내일
  *   (long-text wraps · weekly balance · day strip · undo toast · co view)
  * ===================================================================== */
@@ -1226,7 +1236,7 @@ svg.chart .hit{fill:transparent;cursor:pointer}
 .rv-goal label{display:inline-flex;align-items:center;gap:6px}
 .rv-goal input{width:64px;min-height:44px;text-align:center;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:800;font-size:15px}
 
-/* ---------- AI 전파자(파이오니아) 트레이닝 ---------- */
+/* ---------- 야외봉사 트레이닝 ---------- */
 .ai-card{display:flex;flex-direction:column;gap:10px}
 .ai-prompt{width:100%;min-height:190px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px 12px;font-size:13.5px;line-height:1.65;resize:vertical;outline:none}
 .ai-prompt:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
@@ -2343,57 +2353,6 @@ body{overscroll-behavior-y:none}
 .bk-age.warn{background:var(--warn-soft);color:var(--warn)}
 .bk-age.none{background:var(--surface-3);color:var(--muted)}
 .bk-meter-sub{margin:0;font-size:11.5px;color:var(--faint);line-height:1.45}
-/* ===== v4.0.0 · 앱 잠금 (4자리 PIN) — Apple 스타일 잠금 화면 ===== */
-html[data-locked] #app, html[data-locked] .skip-link, html[data-locked] #modalRoot, html[data-locked] #toast, html[data-locked] #ptr, html[data-locked] #prioRoot{visibility:hidden}
-#pinLock{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#3a68b8 0%,#24457f 42%,#13264a 100%)}
-#pinLock::before{content:"";position:absolute;inset:0;background:rgba(10,20,42,.38);-webkit-backdrop-filter:blur(20px) saturate(1.15);backdrop-filter:blur(20px) saturate(1.15);pointer-events:none}
-[data-theme="dark"] #pinLock{background:radial-gradient(120% 90% at 50% 0%,#1d3157 0%,#101c33 46%,#060b14 100%)}
-[data-theme="dark"] #pinLock::before{background:rgba(4,8,16,.5)}
-.pin-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:360px;padding:26px 18px 20px;border-radius:26px;background:rgba(14,28,54,.58);border:1px solid rgba(255,255,255,.18);box-shadow:0 26px 64px -24px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);outline:none}
-[data-theme="dark"] .pin-card{background:rgba(9,16,30,.66)}
-.pin-logo{width:72px;height:72px;border-radius:18px;object-fit:cover;background:#0f1d3a;border:1px solid rgba(255,255,255,.24);box-shadow:0 10px 26px -10px rgba(0,0,0,.65)}
-.pin-title{margin:2px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#fff}
-.pin-sub{margin:0;font-size:13.5px;line-height:1.5;text-align:center;color:#e6eeff}
-.pin-dots{display:flex;justify-content:center;gap:18px;padding:10px 0 4px}
-.pin-dots i{display:block;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.78);background:transparent;transition:transform .12s ease,background .12s ease}
-.pin-dots i.on{background:#fff;border-color:#fff;transform:scale(1.08)}
-.pin-msg{min-height:20px;margin:0;font-size:12.5px;font-weight:700;line-height:1.45;text-align:center;color:#ffd9d9}
-.pin-msg.ok{color:#c9f4dd}
-.pin-pad{display:grid;grid-template-columns:repeat(3,64px);gap:12px 16px;justify-content:center;margin-top:4px}
-.pin-key{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;min-width:64px;min-height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.13);color:#fff;font-size:25px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;transition:transform .08s ease,background .15s ease}
-.pin-key:active{transform:scale(.94);background:rgba(255,255,255,.26)}
-.pin-key:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
-.pin-key.back{font-size:19px;font-weight:700}
-.pin-key.ghost{visibility:hidden;pointer-events:none}
-.pin-key[disabled]{opacity:.38}
-.pin-foot{margin:4px 0 0;font-size:11.5px;color:#c9d6ec;text-align:center}
-.pin-shake{animation:pinShake .42s cubic-bezier(.36,.07,.19,.97) both}
-@keyframes pinShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
-@media(min-width:400px){.pin-pad{grid-template-columns:repeat(3,72px);gap:12px 18px}.pin-key{width:72px;height:72px;min-width:64px;min-height:64px}}
-@media(min-width:768px){.pin-card{max-width:392px;padding:32px 24px 24px;gap:10px}.pin-title{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.pin-shake{animation:none}}
-/* 설정·변경·해제 모달 (밝은 모달 표면 위) */
-.pin-setup{display:flex;flex-direction:column;align-items:center;gap:6px}
-.pin-setup-head{display:flex;align-items:flex-start;gap:10px;width:100%;padding:2px 2px 4px}
-.pin-setup-ic{font-size:22px;line-height:1.2}
-.pin-setup-title{margin:0;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.45}
-.pin-setup-note{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
-.pin-setup .pin-dots i{border-color:var(--line-strong)}
-.pin-setup .pin-dots i.on{background:var(--accent);border-color:var(--accent)}
-.pin-setup .pin-msg{color:var(--danger)}
-.pin-setup .pin-key{background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink)}
-.pin-setup .pin-key:active{background:var(--surface-3)}
-.pin-setup .pin-key:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
-.bk-lock-sec .bk-hint b{color:var(--ink);font-weight:800}
-.pin-sec-acts{display:flex;gap:8px;flex-wrap:wrap}
-.pin-sec-acts .btn{flex:1 1 120px;padding:0 12px;font-size:13px}
-.pin-sec-acts .btn.full{flex-basis:100%}
-.pin-hint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-style:dashed;border-color:var(--accent-2);background:var(--accent-soft)}
-.pin-hint-ic{font-size:18px;line-height:1}
-.pin-hint-txt{flex:1 1 170px;min-width:0;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
-.pin-hint-txt b{color:var(--ink);font-weight:800}
-.pin-hint-act{display:flex;gap:6px;margin-left:auto}
-.pin-hint-act .btn{min-height:44px;padding:0 12px;font-size:13px}
 </style>
 
 <style id="v50-style">
@@ -2452,7 +2411,7 @@ body{letter-spacing:-.015em}
 .sec-head h1{font-size:26px;font-weight:700;letter-spacing:-.028em;line-height:1.2}
 .sec-sub{font-weight:500}
 .card-title,.track-title,.modal-title{letter-spacing:-.025em;font-weight:700}
-.ar-val b,.goal-big b,.ht-prog-top b,.talk-pct,.mw-stat b,.tp-count b,.spark-num b,.ring-pct,.timer-digits{letter-spacing:-.028em;font-variant-numeric:tabular-nums}
+.ar-val b,.goal-big b,.ht-prog-top b,.talk-pct,.mw-stat b,.tp-count b,.spark-num b,.ring-pct{letter-spacing:-.028em;font-variant-numeric:tabular-nums}
 
 /* 3 · 캔버스 · 카드 · 필 · 세그먼트 */
 .topbar{background:var(--bg-accent);border-bottom:1px solid var(--glass-line)}
@@ -2472,7 +2431,6 @@ body{letter-spacing:-.015em}
 .talk-card{border-color:var(--card-line)}
 .talk-card.ksm{border-color:var(--card-line)}
 .ksm-banner,.roll-banner{border-color:var(--card-line)}
-.pin-hint{border-color:var(--line-strong);background:var(--surface)}
 .memo-checks,.talk-checks,.co-care,.co-more,.guide-box{border-radius:16px;border-color:transparent;background:var(--surface-2)}
 .modal-sheet{border-radius:24px 24px 0 0;border-color:var(--card-line)}
 #toast{border-radius:16px}
@@ -2899,9 +2857,6 @@ html,body{overflow-x:clip}
 .roll-ic{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
 .roll-list{border-top-color:var(--line)}
 .roll-item{border-radius:10px}
-.pin-hint{border:1px solid var(--card-line);border-style:solid;background:var(--surface);box-shadow:var(--shadow);border-radius:16px}
-.pin-hint-ic{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:0;flex:0 0 auto}
-.pin-hint-ic .ic-svg{width:19px;height:19px;stroke-width:1.8}
 .mw-home-chip{border-radius:16px}
 .empty .e-ic{display:flex;justify-content:center;color:var(--faint);font-size:0}
 .empty .e-ic .ic-svg{width:28px;height:28px;stroke-width:1.8}
@@ -3404,7 +3359,7 @@ body{background:var(--bg);color:var(--ink);line-height:1.55;letter-spacing:-.012
 .sec-head{padding:6px 2px 0;align-items:baseline}
 .sec-head h1{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.25;color:var(--ink)}
 .sec-sub{color:var(--muted);font-weight:500}
-.card,.today-card,.today-tools,.jr-goal-card,.spark-card,.roll-banner,.pin-hint,.mw-home-chip,.co-entry,.mw-list,.dorm-card,.member-card,.room-plan,.dinner-card,.worship-card,.bro-quick,.qrow,.ksm-banner,.ksm-talk,.talk-card,.co-intro,.co-qual,.co-talk-card,.rv-card,.ai-card,.instr-card,.study-card,.memo-card,.visit-card,.habit-card,.focus-card,.goal-card,.timer-card,.chart-card,.prog-card,.add-card,.quick-card,.sec-note,.guide-box,.tp-block,.morning-card,.mw-summary,.mw-add,.co-review-box,.ksm-mirror,.bk-snap,.bk-status,.co-care,.memo-checks,.talk-checks,.co-more,.rv-goal,.bro-visit,.eve-block,.reh-now,.reh-seg,.reh-seg + .reh-seg{border-radius:10px}
+.card,.today-card,.today-tools,.jr-goal-card,.spark-card,.roll-banner,.mw-home-chip,.co-entry,.mw-list,.dorm-card,.member-card,.room-plan,.dinner-card,.worship-card,.bro-quick,.qrow,.ksm-banner,.ksm-talk,.talk-card,.co-intro,.co-qual,.co-talk-card,.rv-card,.ai-card,.instr-card,.study-card,.memo-card,.visit-card,.habit-card,.focus-card,.goal-card,.chart-card,.prog-card,.add-card,.quick-card,.sec-note,.guide-box,.tp-block,.morning-card,.mw-summary,.mw-add,.co-review-box,.ksm-mirror,.bk-snap,.bk-status,.co-care,.memo-checks,.talk-checks,.co-more,.rv-goal,.bro-visit,.eve-block,.reh-now,.reh-seg,.reh-seg + .reh-seg{border-radius:10px}
 .card{border:1px solid var(--card-line);background:var(--surface);box-shadow:var(--shadow);padding:16px}
 [data-theme="dark"] .card{box-shadow:var(--shadow)}
 .card-title{font-size:15.5px;font-weight:700;letter-spacing:-.022em;color:var(--ink)}
@@ -3543,7 +3498,6 @@ body{background:var(--bg);color:var(--ink);line-height:1.55;letter-spacing:-.012
 .roll-ic{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);border-radius:8px}
 .roll-list{border-top-color:var(--line)}
 .roll-item{border-radius:8px;border-color:var(--line)}
-.pin-hint{border:1px solid var(--card-line);background:var(--surface);box-shadow:var(--shadow)}
 .ksm-banner{border:1px solid var(--card-line);background:var(--surface);box-shadow:var(--shadow)}
 .ksm-talk{border:1px solid var(--line);box-shadow:none}
 .ksm-dday{border-radius:8px;border:1px solid var(--line)}
@@ -3677,6 +3631,13 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
   }
 }
 </style>
+<!-- =====================================================================
+ * v6.2.0 · 2027-01-01
+ *   · 앱 잠금(PIN) 삭제 — 열면 곧바로 홈, 잠금 화면·안내 배너 없음 (옛 ss_pin_lock 값은 조용히 무시)
+ *   · 홈 오늘의 묵상 — wol.jw.org에서 확인한 격려 성구·해설 30편 (출처·링크)
+ *   · 개인연구 — 여호와의 증인 출판물 색인 큰 주제 15개 필터 + 묵상거리 30개 + wol.jw.org 검색
+ *   · 야외봉사 — 봉사 시간 측정 카드 삭제, 트레이닝 이름을 야외봉사 트레이닝으로 변경
+ * ===================================================================== -->
 <style id="v610-style">
 /* =====================================================================
  * v6.1.0 · 지원그룹 — 3개 생활실 한눈에 보기 (보드형 3열) + 주간 루틴 정리
@@ -3759,7 +3720,6 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
 </head>
 <body>
 <script>try{if(localStorage.getItem('ss_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#000000');}}catch(e){}</script>
-<script>try{var __pl=JSON.parse(localStorage.getItem('ss_pin_lock')||'null');if(__pl&&__pl.enabled&&__pl.salt&&__pl.hash){document.documentElement.setAttribute('data-locked','1');}}catch(e){}</script>
 <a class="skip-link" href="#view">본문으로 건너뛰기</a>
 <div id="app">
   <aside class="rail" aria-label="주 메뉴">
@@ -3776,7 +3736,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
         <button type="button" class="top-btn" id="railReload" aria-label="저장 후 새로고침"><span class="ic" data-ic="reload" aria-hidden="true"></span><span>새로고침</span></button>
         <button type="button" class="top-btn" id="railTheme" aria-label="다크 테마로 바꾸기"><span class="ic" data-ic="moon" aria-hidden="true"></span><span>다크</span></button>
       </div>
-      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.1.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
+      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.2.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
     </div>
   </aside>
 
@@ -3795,7 +3755,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
       </div>
     </header>
     <main class="view" id="view" tabindex="-1"></main>
-    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.1.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
+    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.2.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
   </div>
 
   <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
@@ -3826,7 +3786,7 @@ const APP_CONFIG = {
   appName: '영적 스케줄',
   tagline: '영적 스케줄 · 파이오니아·장로 대시보드',
   motto: '하나님의 뜻을 행하는 사람은 영원히 남아 있습니다',
-  version: '6.1.0',
+  version: '6.2.0',
   backupSchema: 'spiritual-schedule',
   backupVersion: 2,
   defaultGoalMin: 50 * 60,            // 50시간 (정규 파이오니아 기본값)
@@ -3901,7 +3861,7 @@ const SCHEMA = {
   room:    { idsKey: 'ss_ids_room',    itemKey: id => 'ss_room_' + id,    prefix: 'r' },  // 교도소 지원 그룹 3개 방
   /* v2.0 · new collections — separate namespaces, existing keys untouched */
   rv:      { idsKey: 'ss_ids_rv',      itemKey: id => 'ss_rv_' + id,      prefix: 'w' },  // 재방문 · 성서연구 루틴
-  ai:      { idsKey: 'ss_ids_ai',      itemKey: id => 'ss_ai_' + id,      prefix: 'a' },  // AI 전파자 트레이닝 훈련 기록
+  ai:      { idsKey: 'ss_ids_ai',      itemKey: id => 'ss_ai_' + id,      prefix: 'a' },  // 야외봉사 트레이닝 훈련 기록
   cotalk:  { idsKey: 'co_prep_ids_talk', itemKey: id => 'co_prep_talk_' + id, prefix: 'ct' }, // 순회감독자 · 연설 역량 노트
   cocare:  { idsKey: 'co_prep_ids_care', itemKey: id => 'co_prep_care_' + id, prefix: 'cc' }  // 순회감독자 · 임명·격려 체크
 };
@@ -3911,7 +3871,6 @@ const KEYS = {
   theme: 'ss_theme',
   goal: 'ss_goal_min',
   prisonTerm: 'ss_prison_term',
-  timer: 'ss_timer',
   ksmDate: 'ss_ksm_date',
   note: date => 'ss_note_' + date,
   habit: date => 'ss_habit_' + date,
@@ -3927,8 +3886,7 @@ const KEYS = {
 /* ---------- 3. Defaults & taxonomy (edit labels here to rename anything) ---------- */
 const DEFAULT_STATE = {
   goalMin: APP_CONFIG.defaultGoalMin,
-  prisonTerm: APP_CONFIG.defaultPrisonTerm,
-  timer: { running: false, startedAt: 0, accMs: 0, type: APP_CONFIG.defaultServiceType }
+  prisonTerm: APP_CONFIG.defaultPrisonTerm
 };
 
 const TAXONOMY = {
@@ -4247,6 +4205,8 @@ const UI = {
   eduFilter: 'all',        // all | 왕국전도학교 | 장로학교 | …
   studyFilter: 'all',      // all | category…
   studyQuery: '',
+  studyIdx: 'all',         // v6.2.0 · 색인 큰 주제 필터 (device-local)
+  idxPromptLimit: 6,       // v6.2.0 · 묵상거리 카드 처음 표시 개수 (device-local)
   studyWeek: null,         // v5.2.1 · 루틴 7일 창의 시작일 (null = 오늘부터 오늘+6일)
   quickTier: 2,            // home quick-add priority (A 필수|B 중요|C 여유), device-local
   mwFilter: 'all',         // v5.0.0 · 내 업무 분류 필터 (all | 개인 | 가족 | 생활·행정)
@@ -4622,8 +4582,6 @@ function renderHome() {
         </section>
 
         ${mwHomeChipHtml()}
-
-        ${pinBannerHtml()}
 
         ${rolloverBannerHtml()}
 
@@ -5438,50 +5396,7 @@ function svcSummary(month) {
   return { entries, total, goal, remain, pct, dim, leftDays, dailyNeed, statusText, paceText };
 }
 
-/* ---------- live stopwatch (persisted under ss_timer) ---------- */
-function loadTimer() {
-  const t = getJ(KEYS.timer, null);
-  if (!t || typeof t !== 'object') return Object.assign({}, DEFAULT_STATE.timer);
-  return {
-    running: !!t.running,
-    startedAt: Number(t.startedAt) || 0,
-    accMs: Number(t.accMs) || 0,
-    type: TAXONOMY.svcTypes.indexOf(t.type) >= 0 ? t.type : DEFAULT_STATE.timer.type
-  };
-}
-let timer = loadTimer();
-function saveTimer() { setJ(KEYS.timer, timer); }
-function timerElapsed() { return timer.accMs + (timer.running ? Math.max(0, Date.now() - timer.startedAt) : 0); }
-
-function timerStart() {
-  if (timer.running) return;
-  timer.running = true; timer.startedAt = Date.now(); saveTimer(); render();
-}
-function timerPause() {
-  if (!timer.running) return;
-  timer.accMs += Math.max(0, Date.now() - timer.startedAt);
-  timer.running = false; timer.startedAt = 0; saveTimer(); render();
-}
-function timerSave() {
-  const min = Math.round(timerElapsed() / 60000);
-  if (min < 1) { toast('1분 이상 기록되면 저장할 수 있어요'); return; }
-  const today = todayStr();
-  saveItem('svc', { id: uid('s'), date: today, min, type: timer.type, memo: '타이머로 기록', seed: false, created: Date.now() });
-  timer = { running: false, startedAt: 0, accMs: 0, type: timer.type };
-  saveTimer();
-  UI.svcMonth = monthOf(today);
-  render();
-  toast(fmtHM(min) + '을 오늘 기록에 추가했어요');
-}
-function timerReset() {
-  if (timerElapsed() < 1000) return;
-  confirmDialog({
-    title: '타이머 초기화',
-    message: '지금까지 잰 시간을 0으로 되돌릴까요?\n저장하지 않은 시간은 사라져요.',
-    okText: '초기화', danger: true,
-    onOk: () => { timer = { running: false, startedAt: 0, accMs: 0, type: timer.type }; saveTimer(); render(); }
-  });
-}
+/* v6.2.0 · 봉사 시간 측정 카드 삭제 — 예전 저장값(ss_timer)은 읽지 않고 조용히 무시하며, 직접 기록·월 목표는 그대로 유지합니다. */
 
 /* ---------- chart ---------- */
 function svcChartData(month) {
@@ -5566,26 +5481,6 @@ function renderSvc() {
     + '<span class="ring-center"><span class="ring-pct">' + s.pct + '%</span><span class="ring-cap">' + (s.pct >= 100 ? '목표 달성' : '달성률') + '</span></span>'
     + '</span>';
 
-  const timerExists = timerElapsed();
-  const timerHtml = `
-    <section class="card timer-card" aria-label="봉사 타이머">
-      <div class="timer-top">
-        <h2 class="card-title">⏱️ 오늘의 봉사 타이머</h2>
-        <span class="timer-state">${timer.running ? '⏵ 기록 중' : (timerExists >= 1000 ? '⏸ 일시정지됨' : '준비됨')}</span>
-      </div>
-      <div class="timer-digits${timer.running ? ' running' : ''}" id="tDigits" role="timer">${fmtClock(timerExists)}</div>
-      <div class="timer-row">
-        <select id="timerType" class="select" aria-label="타이머 봉사 유형">${TAXONOMY.svcTypes.map(t => '<option' + (t === timer.type ? ' selected' : '') + '>' + esc(t) + '</option>').join('')}</select>
-      </div>
-      <div class="timer-ctrls">
-        ${timer.running
-          ? '<button type="button" class="btn" data-act="timer-pause">⏸ 일시정지</button>'
-          : '<button type="button" class="btn" data-act="timer-start">▶ 시작</button>'}
-        <button type="button" class="btn soft" data-act="timer-save">＋ 오늘 기록에 저장</button>
-        <button type="button" class="btn ghost" data-act="timer-reset" ${timerExists < 1000 ? 'disabled' : ''}>초기화</button>
-      </div>
-    </section>`;
-
   const addForm = `
     <form class="card add-card" id="svcForm" autocomplete="off" novalidate>
       <div class="add-title">직접 기록 추가</div>
@@ -5653,8 +5548,6 @@ function renderSvc() {
     ${svcSparkCardHtml(month)}
 
     ${rvBlockHtml()}
-
-    ${timerHtml}
 
     <section class="card chart-card" aria-label="일별 봉사 시간 그래프">
       <h2 class="card-title">일별 봉사 시간</h2>
@@ -5784,7 +5677,7 @@ function deleteSvc(id) {
  * 03b · 재방문 · 성서연구 루틴  (ss_ids_rv / ss_rv_*)
  *   · 이번 대화 기록 · 상대방 관심사 · 다음 대화를 위한 내용 · 다음 약속일
  *   · 성서연구 목표 관리(이번 달 ‘연구’ 기록 수 / 월 목표)
- *   · AI 전파자(파이오니아) 트레이닝 — 오프라인 프롬프트 빌더 + 원탁 복사
+ *   · 야외봉사 트레이닝 — 오프라인 프롬프트 빌더 + 원탁 복사
  * ===================================================================== */
 const RV_STAGES = ['첫 방문', '재방문', '성서연구', '연구 진행 중'];
 const RV_STAGE_CLS = { '첫 방문': '', '재방문': ' s2', '성서연구': ' s3', '연구 진행 중': ' s4' };
@@ -5927,7 +5820,7 @@ function deleteRv(id) {
   });
 }
 
-/* ---------- AI 전파자(파이오니아) 트레이닝 — 오프라인 프롬프트 빌더 ---------- */
+/* ---------- 야외봉사 트레이닝 — 오프라인 프롬프트 빌더 ---------- */
 const AI_SITUATIONS = [
   { v: 'first',     label: '첫 방문 대화 열기' },
   { v: 'revisit',   label: '재방문 이어가기' },
@@ -5988,8 +5881,8 @@ function aiBlockHtml() {
     + '<span style="flex:1"></span><button type="button" class="icon-btn del" style="width:44px;height:44px;min-width:44px;flex-basis:44px;background:transparent;border-color:transparent" data-act="ai-del" data-id="' + h.id + '" aria-label="훈련 기록 삭제">' + svgIcon('x', 'ic-act') + '</button></div>'
     + (h.reflection ? '<div class="ai-item-txt">💭 ' + esc(h.reflection) + '</div>' : '')
     + '</div>').join('') : '<p class="hint-line">아직 남긴 훈련 기록이 없어요. 프롬프트로 연습한 뒤 느낀 점을 함께 남겨 보세요.</p>';
-  return '<section class="card ai-card" aria-label="AI 전파자 트레이닝">'
-    + '<div><h2 class="card-title">🤖 AI 전파자(파이오니아) 트레이닝</h2>'
+  return '<section class="card ai-card" aria-label="야외봉사 트레이닝">'
+    + '<div><h2 class="card-title">🧭 야외봉사 트레이닝</h2>'
     + '<p class="card-sub">상황을 고르면 붙여넣을 프롬프트를 만들어요 · 외부 전송 없음</p></div>'
     + '<form id="aiForm" class="mform" autocomplete="off">'
     +   '<div class="field"><label for="aiSit">훈련 상황</label><select id="aiSit" class="select">' + sitOpts + '</select></div>'
@@ -5998,7 +5891,7 @@ function aiBlockHtml() {
     +   '<div class="field"><label for="aiInterest">상대방 관심사 · 배경 <span class="lbl-opt">(선택)</span></label><div class="dict-wrap"><input id="aiInterest" class="input" maxlength="200" placeholder="예: 가족 건강, 성경의 예언에 관심">' + dictMicHtml('aiInterest', '상대방 관심사') + '</div></div>'
     +   '<div class="field"><label for="aiConvo">이번 대화 기록</label><textarea id="aiConvo" class="input" rows="3" maxlength="1000" data-dict="1" placeholder="나눈 내용과 상대방의 반응을 적어 주세요."></textarea>' + dictBarHtml('aiConvo', 1000, '이번 대화 기록', '') + '</div>'
     +   '<div class="field"><label for="aiGoal">다음 목표</label><div class="dict-wrap"><input id="aiGoal" class="input" maxlength="200" placeholder="예: 재방문 약속 잡기 / ‘성경은 무엇을 알려 주는가?’ 1과 제안">' + dictMicHtml('aiGoal', '다음 목표') + '</div></div>'
-    +   '<div class="field"><label for="aiPrompt">생성된 프롬프트 <span class="lbl-opt">(그대로 복사하거나 고쳐 쓰세요)</span></label><textarea id="aiPrompt" class="ai-prompt" rows="8" aria-label="생성된 AI 훈련 프롬프트"></textarea></div>'
+    +   '<div class="field"><label for="aiPrompt">생성된 프롬프트 <span class="lbl-opt">(그대로 복사하거나 고쳐 쓰세요)</span></label><textarea id="aiPrompt" class="ai-prompt" rows="8" aria-label="생성된 야외봉사 트레이닝 프롬프트"></textarea></div>'
     +   '<div class="ai-actions">'
     +     '<button type="button" class="btn" data-act="ai-copy">📋 프롬프트 복사</button>'
     +     '<button type="button" class="btn soft" data-act="ai-reset">↺ 내용 비우기</button>'
@@ -7659,6 +7552,159 @@ function studyShareText(s) {
   return L.join('\n');
 }
 
+/* =====================================================================
+ * v6.2.0 · 개인연구 — 여호와의 증인 출판물 색인 큰 주제 필터 + 묵상거리
+ *   · 큰 주제 이름은 「워치 타워 출판물 색인 2024」(dx24-KO)의 표제어
+ *     (여호와, 예수 그리스도, 성경, 왕국, 기도, 묵상, 믿음, 사랑, 희망, 기쁨, 감사,
+ *      평화, 낙심(낙담), 위로, 격려, 염려(불안), 야외봉사, 호별방문전파, 회중,
+ *      집회, 가정, 결혼, 자녀, 청소년, 청년, 다윗, 마리아, 여호와의 조직, 역사,
+ *      정신 건강, 감정 …)에서 가져왔어요.
+ *   · 아래 묵상 질문은 개인연구용 안내 문장이며, 성구 참조는 신세계역 성경 기준입니다.
+ *   · 'wol.jw.org에서 검색 →' 은 한국어 워치타워 온라인 라이브러리 검색을 엽니다.
+ * ===================================================================== */
+const WOL_SEARCH_BASE = 'https://wol.jw.org/ko/wol/s/r8/lp-ko?q=';
+const STUDY_INDEX_CATS = [
+  { key: 'all',          label: '전체',            q: '성경 묵상',              kw: [] },
+  { key: 'jehovah',      label: '여호와',          q: '여호와',                 kw: ['여호와', '하느님', '야훼', '창조주', '충성스러운 사랑'] },
+  { key: 'jesus',        label: '예수 그리스도',   q: '예수 그리스도',          kw: ['예수', '그리스도', '메시아', '대속', '속죄'] },
+  { key: 'bible',        label: '성경·예언',       q: '성경 예언',              kw: ['성경', '성서', '예언', '계시록', '다니엘', '복음', '신세계역'] },
+  { key: 'kingdom',      label: '하느님의 왕국',   q: '하느님의 왕국',          kw: ['왕국', '천년', '통치', '아마겟돈', '새 세상'] },
+  { key: 'prayer',       label: '기도·묵상',       q: '기도 묵상',              kw: ['기도', '묵상', '청원', '간구'] },
+  { key: 'faith',        label: '믿음·사랑·희망',  q: '믿음 사랑 희망',         kw: ['믿음', '사랑', '희망', '신뢰', '충실'] },
+  { key: 'fruitage',     label: '기쁨·감사·평화',  q: '기쁨 감사 평화',         kw: ['기쁨', '감사', '평화', '인내', '친절', '선함', '온화', '자제'] },
+  { key: 'comfort',      label: '시련·위로·인내',  q: '고난 위로 격려',         kw: ['시련', '고난', '환난', '위로', '격려', '낙심', '낙담', '인내', '불안', '염려', '두려움', '우울'] },
+  { key: 'witness',      label: '야외봉사·전파',   q: '야외봉사 전파',          kw: ['봉사', '전파', '증거', '호별', '재방문', '성서연구', '제자', '방문'] },
+  { key: 'congregation', label: '회중·집회',       q: '그리스도인 회중 집회',   kw: ['회중', '집회', '장로', '대회', '형제', '자매', '주중집회', '주말집회'] },
+  { key: 'family',       label: '가정·결혼·자녀',  q: '가정 결혼 자녀',         kw: ['가정', '결혼', '자녀', '가족', '부모', '아내', '남편', '가족 숭배'] },
+  { key: 'youth',        label: '청소년·청년',     q: '청소년 청년',            kw: ['청소년', '청년', '젊은', '학교', '진로'] },
+  { key: 'people',       label: '성경 인물',       q: '성경 인물',              kw: ['다윗', '모세', '바울', '사울', '마리아', '아브라함', '요셉', '룻', '에스더', '사무엘', '예레미야', '베드로', '안나'] },
+  { key: 'history',      label: '역사·조직',       q: '여호와의 조직 역사',     kw: ['조직', '역사', '순회감독자', '여호와의 증인', '왕국전도학교', '연감'] },
+  { key: 'health',       label: '감정·건강',       q: '정신 건강 감정',         kw: ['건강', '정신', '감정', '질병', '수면', '스트레스', '외상', '슬픔'] }
+];
+const STUDY_INDEX_PROMPTS = [
+  { id: 'ix-jehovah-1',  cat: 'jehovah',      title: '여호와라는 이름이 주는 안전감', ref: '시편 83:18', q: '여호와의 이름', prompt: '여호와라는 이름이 성경에 얼마나 자주 나오는지, 그 이름이 무엇을 알려 주는지 살펴보세요. 그 이름을 부를 때 나는 어떤 안전감과 친밀함을 느끼나요?' },
+  { id: 'ix-jehovah-2',  cat: 'jehovah',      title: '여호와를 가까이하는 방법', ref: '야고보서 4:8', q: '여호와께 가까이', prompt: '기도와 말씀으로 여호와께 더 가까이 가려면 이번 주에 무엇을 한 가지 바꿀 수 있을까요?' },
+  { id: 'ix-jesus-1',    cat: 'jesus',        title: '예수의 본을 따라 겸손과 섬김', ref: '요한복음 13:14-15', q: '예수 겸손 섬김', prompt: '예수께서 제자들의 발을 씻기신 장면을 읽고, 이번 주에 다른 사람을 위해 낮아질 수 있는 구체적인 한 가지를 적어 보세요.' },
+  { id: 'ix-jesus-2',    cat: 'jesus',        title: '대속 희생에 대한 감사', ref: '마태복음 20:28', q: '예수 대속물 희생', prompt: '예수께서 대속물로 생명을 바치신 사랑을 묵상하고, 그 감사를 오늘 어떻게 표현할지 생각해 보세요.' },
+  { id: 'ix-bible-1',    cat: 'bible',        title: '매일 성경을 읽는 이유', ref: '시편 119:105', q: '성경 말씀 등불', prompt: '말씀이 내 발에 등불이라면, 오늘 내가 걸어갈 길에서 어떤 빛을 비춰 주기를 원하나요?' },
+  { id: 'ix-bible-2',    cat: 'bible',        title: '다니엘의 결심에서 배우는 충절', ref: '다니엘 1:8', q: '다니엘 충절', prompt: '다니엘이 마음속으로 다짐한 결정처럼, 내가 흔들리지 않고 지켜야 할 신실한 원칙은 무엇일까요?' },
+  { id: 'ix-kingdom-1',  cat: 'kingdom',      title: '왕국을 삶의 첫째 자리에 두기', ref: '마태복음 6:33', q: '하느님의 왕국 첫째', prompt: '이번 주 일정에서 왕국이 첫째 자리에 있다는 것을 행동으로 보여 주려면 무엇부터 바꿔야 할까요?' },
+  { id: 'ix-kingdom-2',  cat: 'kingdom',      title: '왕국 통치를 기다리는 소망', ref: '다니엘 2:44', q: '하느님의 왕국 통치', prompt: '왕국의 소망이 지금 힘든 상황을 어떻게 견디게 해 주나요?' },
+  { id: 'ix-prayer-1',   cat: 'prayer',       title: '염려를 기도로 바꾸기', ref: '빌립보서 4:6-7', q: '염려 기도 평화', prompt: '오늘 마음에 가장 큰 염려 한 가지를 적고, 감사와 함께 기도로 올려 보세요.' },
+  { id: 'ix-prayer-2',   cat: 'prayer',       title: '기도의 응답을 알아차리기', ref: '요한 1서 5:14', q: '기도 응답 하느님의 뜻', prompt: '하느님의 뜻에 따라 구하는 기도는 어떤 것이며, 최근 응답받은 기도는 무엇이었는지 돌아보세요.' },
+  { id: 'ix-faith-1',    cat: 'faith',        title: '믿음으로 행동하기', ref: '야고보서 2:17', q: '믿음 행함', prompt: '내 믿음이 행동으로 드러난 최근의 경험은 무엇인가요?' },
+  { id: 'ix-faith-2',    cat: 'faith',        title: '희망이라는 든든한 닻', ref: '히브리서 6:19', q: '희망 닻', prompt: '희망을 닻에 비유한 이유를 묵상하고, 오늘 내 마음을 붙들어 줄 소망을 떠올려 보세요.' },
+  { id: 'ix-fruitage-1', cat: 'fruitage',     title: '오늘의 감사 일기', ref: '데살로니가 전서 5:16-18', q: '감사 기뻐 기도', prompt: '감사한 일 두세 가지를 적고, 그것이 하느님의 뜻임을 묵상해 보세요.' },
+  { id: 'ix-fruitage-2', cat: 'fruitage',     title: '평화가 마음을 지켜 줄 때', ref: '빌립보서 4:7', q: '하느님의 평화', prompt: '모든 이해를 뛰어넘는 평화가 내 마음과 정신력을 지켜 줄 때 어떤 변화가 있나요?' },
+  { id: 'ix-comfort-1',  cat: 'comfort',      title: '낙담이 올 때 기도로 의지하기', ref: '시편 55:22', q: '낙담 기도 짐', prompt: '무거운 짐을 여호와께 내맡기는 것이 오늘 나에게 구체적으로 무엇을 뜻하나요?' },
+  { id: 'ix-comfort-2',  cat: 'comfort',      title: '인내가 때를 이루는 결실', ref: '갈라디아서 6:9', q: '인내 거둠', prompt: '지치지 않고 계속하려면 나에게 어떤 격려와 습관이 필요한지 적어 보세요.' },
+  { id: 'ix-witness-1',  cat: 'witness',      title: '첫 방문에서 경청하기', ref: '야고보서 1:19', q: '경청 듣기 전파', prompt: '이번 주 첫 방문에서 상대방의 말을 더 듣기 위해 어떤 질문을 준비할까요?' },
+  { id: 'ix-witness-2',  cat: 'witness',      title: '심고 물 주는 봉사의 기쁨', ref: '고린도 전서 3:6', q: '성장 심는 물주는', prompt: '복음의 씨를 뿌리는 일과 물을 주는 일에서 내가 할 수 있는 몫은 무엇인가요?' },
+  { id: 'ix-congregation-1', cat: 'congregation', title: '집회를 준비하는 마음', ref: '히브리서 10:24-25', q: '집회 격려 모임', prompt: '이번 주 집회에서 형제자매를 격려하기 위해 어떤 말을 준비할까요?' },
+  { id: 'ix-congregation-2', cat: 'congregation', title: '서로 돌보는 회중', ref: '베드로 전서 5:2-3', q: '회중 양떼 돌봄', prompt: '내 주변에서 돌봄이 필요한 사람은 누구이며, 어떻게 도울 수 있나요?' },
+  { id: 'ix-family-1',   cat: 'family',       title: '가족 숭배를 더 풍성하게', ref: '신명기 6:6-7', q: '가족 숭배 자녀 훈련', prompt: '이번 주 가족 숭배에서 나눌 성구와 질문을 하나 정해 보세요.' },
+  { id: 'ix-family-2',   cat: 'family',       title: '용서를 실천하는 가정', ref: '골로새서 3:13', q: '가정 용서', prompt: '가족에게 서운했던 일을 기꺼이 용서하고 표현해야 할 말은 무엇일까요?' },
+  { id: 'ix-youth-1',    cat: 'youth',        title: '젊은 시절에 창조주를 기억하기', ref: '전도서 12:1', q: '청소년 청년 창조주', prompt: '젊은 시기에 하느님을 기억하는 것이 왜 기쁨을 지켜 주나요?' },
+  { id: 'ix-youth-2',    cat: 'youth',        title: '말과 행실로 본을 보이기', ref: '디모데 전서 4:12', q: '청년 본 보임', prompt: '믿음과 말과 행실로 본을 보이려면 학교나 직장에서 무엇을 바꿀 수 있을까요?' },
+  { id: 'ix-people-1',   cat: 'people',       title: '다윗의 신뢰', ref: '시편 23:1', q: '다윗 목자 신뢰', prompt: '다윗처럼 “여호와는 나의 목자”라고 고백할 때, 내 삶에 부족함이 없음을 믿는 것은 무엇인가요?' },
+  { id: 'ix-people-2',   cat: 'people',       title: '마리아의 균형 잡힌 선택', ref: '누가복음 10:42', q: '마리아 좋은 몫', prompt: '좋은 몫을 택한 마리아의 태도를 내 삶의 우선순위에 어떻게 적용할 수 있나요?' },
+  { id: 'ix-history-1',  cat: 'history',      title: '순회감독자와 장로들의 수고', ref: '고린도 후서 11:28', q: '순회감독자 회중 염려', prompt: '순회감독자와 장로들이 회중을 돌보는 수고를 어떻게 격려할 수 있나요?' },
+  { id: 'ix-history-2',  cat: 'history',      title: '여호와의 조직과 함께 일하기', ref: '고린도 전서 12:12-14', q: '여호와의 조직 몸의 지체', prompt: '몸의 여러 지체처럼, 나는 회중에서 어떤 역할로 함께하고 있나요?' },
+  { id: 'ix-health-1',   cat: 'health',       title: '감정을 다루는 지혜', ref: '잠언 17:22', q: '마음 기쁨 감정 건강', prompt: '감정이 흔들릴 때 마음을 지키는 방법은 무엇이며, 도움을 요청할 수 있는 사람은 누구인가요?' },
+  { id: 'ix-health-2',   cat: 'health',       title: '예수께서 주시는 쉼', ref: '마태복음 11:28', q: '쉼 새 힘', prompt: '예수께서 주시는 쉼을 나는 어떻게 경험하고 있나요?' }
+];
+const STUDY_CAT_TO_IDX = { '그리스도의 생각': 'jesus', '성경 읽기': 'bible', '집회 준비': 'congregation', '동영상 메모': '', '개인 연구': 'prayer', '묵상': 'prayer', '기타': '' };
+
+function studyIdxKey() {
+  const k = UI.studyIdx || 'all';
+  return STUDY_INDEX_CATS.some(c => c.key === k) ? k : 'all';
+}
+function studyIdxCat(key) { return STUDY_INDEX_CATS.find(c => c.key === key) || STUDY_INDEX_CATS[0]; }
+function studyIdxLabel(key) { return studyIdxCat(key).label; }
+function studyIdxText(s) {
+  return [s.title, s.ref, s.memo, s.share, s.cat, studyCatOf(s), studyTags(s).join(' ')].join(' ').toLowerCase();
+}
+function studyMatchesIdx(s, catKey) {
+  const cat = studyIdxCat(catKey);
+  if (cat.key === 'all') return true;
+  const text = studyIdxText(s);
+  if (cat.kw.some(k => text.indexOf(String(k).toLowerCase()) >= 0)) return true;
+  if (cat.key === 'bible' && s && s.ref) return true;
+  return STUDY_CAT_TO_IDX[studyCatOf(s)] === cat.key;
+}
+function studyQueryTokens() {
+  return String(UI.studyQuery || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+}
+function studyMatchesQuery(text, tokens) {
+  return tokens.every(t => text.indexOf(t) >= 0);
+}
+function studyPromptMatches(p, idxKey, tokens) {
+  if (idxKey !== 'all' && p.cat !== idxKey) return false;
+  if (!tokens.length) return true;
+  const hay = [p.title, p.ref, p.prompt, p.q || '', studyIdxLabel(p.cat)].join(' ').toLowerCase();
+  return studyMatchesQuery(hay, tokens);
+}
+function studyPromptList() {
+  const idxKey = studyIdxKey(), tokens = studyQueryTokens();
+  return STUDY_INDEX_PROMPTS.filter(p => studyPromptMatches(p, idxKey, tokens));
+}
+const STUDY_PROMPT_PAGE = 6;
+function studyPromptShown() {
+  const all = studyPromptList();
+  const lim = Math.max(STUDY_PROMPT_PAGE, (UI.idxPromptLimit | 0) || STUDY_PROMPT_PAGE);
+  return { all: all.length, shown: Math.min(all.length, lim), list: all.slice(0, lim) };
+}
+function studyPromptCountText() {
+  const st = studyPromptShown();
+  return st.shown < st.all ? ('전체 ' + st.all + '개 중 ' + st.shown + '개') : (st.all + '개');
+}
+function studyPromptWolHref(p) {
+  return WOL_SEARCH_BASE + encodeURIComponent(p.q || (studyIdxLabel(p.cat) + ' ' + p.title));
+}
+function studyPromptHtml(p) {
+  return '<article class="card idx-prompt" data-pid="' + esc(p.id) + '">'
+    + '<div class="idx-prompt-top">'
+    +   '<span class="bdg kind">' + esc(studyIdxLabel(p.cat)) + '</span>'
+    +   '<span class="idx-prompt-ref">📖 ' + esc(p.ref) + '</span>'
+    + '</div>'
+    + '<h3 class="idx-prompt-title">' + esc(p.title) + '</h3>'
+    + '<p class="idx-prompt-q">' + esc(p.prompt) + '</p>'
+    + '<div class="idx-prompt-acts">'
+    +   '<a class="idx-prompt-link" href="' + esc(studyPromptWolHref(p)) + '" target="_blank" rel="noopener" aria-label="' + esc(p.title) + ' — 워치타워 온라인 라이브러리에서 검색">wol.jw.org에서 검색 <span aria-hidden="true">→</span></a>'
+    +   '<button type="button" class="btn soft idx-add" data-act="study-add-prompt" data-pid="' + esc(p.id) + '">＋ 내 연구로 담기</button>'
+    + '</div>'
+    + '</article>';
+}
+function studyPromptsHtml() {
+  const st = studyPromptShown();
+  if (!st.all) return emptyStateHtml('🔍', '이 주제·검색어에 맞는 묵상거리가 없어요.<br>위의 <b>wol.jw.org에서 검색 →</b>으로 색인을 직접 찾아보세요.', 'study-reset', '', '검색·필터 초기화');
+  let html = st.list.map(studyPromptHtml).join('');
+  if (st.shown < st.all) {
+    html += '<button type="button" class="btn soft full idx-more" data-act="study-more-prompts">묵상거리 더 보기 (' + (st.all - st.shown) + '개 남음)</button>';
+  }
+  return html;
+}
+function studyWolQuery() {
+  const q = String(UI.studyQuery || '').trim();
+  if (q) return q;
+  const cat = studyIdxCat(studyIdxKey());
+  return cat.key === 'all' ? cat.q : cat.q;
+}
+function studyWolHref() { return WOL_SEARCH_BASE + encodeURIComponent(studyWolQuery()); }
+function studyWolHint() { return '검색어: ' + studyWolQuery() + ' · 워치타워 온라인 라이브러리(한국어)가 열립니다'; }
+function studyFilterRefresh() {
+  const list = $('#studyList'); if (list) list.innerHTML = studyListHtml();
+  const pr = $('#studyPrompts'); if (pr) pr.innerHTML = studyPromptsHtml();
+  const pc = $('#studyPromptCount'); if (pc) pc.textContent = studyPromptCountText();
+  const wl = $('#studyWolLink'); if (wl) wl.setAttribute('href', studyWolHref());
+  const wh = $('#studyWolHint'); if (wh) wh.textContent = studyWolHint();
+}
+function studyPromptPrefill(pid) {
+  const p = STUDY_INDEX_PROMPTS.find(x => x.id === pid);
+  if (!p) return null;
+  return { title: p.title, ref: p.ref, cat: '묵상', tags: [studyIdxLabel(p.cat)], memo: '묵상 질문: ' + p.prompt + '\n\n' };
+}
+
 function studyCardHtml(s) {
   const tags = studyTags(s);
   return '<article class="card study-card' + (s.pinned ? ' pinned' : '') + '" data-sid="' + esc(s.id) + '">'
@@ -7684,18 +7730,20 @@ function studyCardHtml(s) {
 }
 
 function studyListHtml() {
-  const q = UI.studyQuery.trim().toLowerCase();
+  const tokens = studyQueryTokens();
+  const idxKey = studyIdxKey();
+  const idxOn = idxKey !== 'all';
   let list = sortStudies(allOf('study'));
   if (UI.studyFilter !== 'all') list = list.filter(s => studyCatOf(s) === UI.studyFilter);
-  if (q) {
-    list = list.filter(s => [s.title, s.ref, s.memo, s.share, s.cat, studyCatOf(s), studyTags(s).join(' ')].join(' ').toLowerCase().indexOf(q) >= 0);
-  }
+  if (idxOn) list = list.filter(s => studyMatchesIdx(s, idxKey));
+  if (tokens.length) list = list.filter(s => studyMatchesQuery(studyIdxText(s), tokens));
   if (!list.length) {
-    const filtered = !!(q || UI.studyFilter !== 'all');
+    const filtered = !!(tokens.length || UI.studyFilter !== 'all' || idxOn);
     if (!filtered) return emptyStateHtml('📚', '아직 기록한 개인 연구가 없어요.<br>첫 묵상을 남겨 보세요.', 'study-add', null, '＋ 첫 연구·묵상 기록');
     return emptyStateHtml('📚',
-      (q ? '“' + esc(UI.studyQuery) + '” 검색 결과가 없어요.<br>제목·성구·태그·메모에서 찾아요.'
-         : '‘' + esc(UI.studyFilter) + '’ 분류에 해당하는 연구가 없어요.<br>필터를 풀면 전체 ' + allOf('study').length + '편을 볼 수 있어요.'),
+      (tokens.length ? '“' + esc(UI.studyQuery) + '” 검색 결과가 없어요.<br>제목·성구·태그·메모에서 찾아요.'
+         : (idxOn && UI.studyFilter === 'all' ? '‘' + esc(studyIdxLabel(idxKey)) + '’ 주제에 맞는 내 기록이 아직 없어요.<br>위의 묵상거리에서 새 연구를 시작해 보세요.'
+            : '‘' + esc(UI.studyFilter) + '’ 분류에 해당하는 연구가 없어요.<br>필터를 풀면 전체 ' + allOf('study').length + '편을 볼 수 있어요.')),
       'study-reset', '', '검색·필터 초기화');
   }
   return list.map(studyCardHtml).join('');
@@ -7708,6 +7756,10 @@ function renderStudy() {
   const cats = ['all'].concat(TAXONOMY.studyCats);
   const pills = cats.map(c =>
     '<button type="button" class="pill' + (UI.studyFilter === c ? ' active' : '') + '" data-act="study-filter" data-v="' + esc(c) + '" aria-pressed="' + (UI.studyFilter === c) + '">' + (c === 'all' ? '전체' : esc(c)) + '</button>').join('');
+  const idxCur = studyIdxKey();
+  const idxChips = STUDY_INDEX_CATS.map(c =>
+    '<button type="button" class="idx-chip" data-act="study-idx-cat" data-v="' + esc(c.key) + '" aria-pressed="' + (idxCur === c.key) + '">' + esc(c.label) + '</button>').join('');
+  const idxCountN = STUDY_INDEX_CATS.length - 1;
 
   return `
   <div class="view-sec view-study">
@@ -7717,19 +7769,39 @@ function renderStudy() {
         <p class="sec-sub">총 ${all.length}편 · 이번 달 ${monthN}편</p>
       </div>
       <div class="sec-actions">
-        <button type="button" class="btn soft study-jump-btn" data-act="study-jump" aria-label="개인 연구 목록으로 이동">연구 목록 ${all.length}편 ↓</button>
+        <button type="button" class="btn soft study-jump-btn" data-act="study-jump" aria-label="내 연구 기록 목록으로 이동">연구 목록 ${all.length}편 ↓</button>
         <button type="button" class="btn" data-act="study-add">＋ 연구 추가</button>
       </div>
     </header>
 
     ${weekHabitHtml()}
 
-    <div class="toolbar" id="studyTools">
+    <section class="card idx-panel" aria-label="여호와의 증인 색인 주제 검색">
+      <div class="idx-head">
+        <h2 class="card-title">색인 주제로 묵상 찾기</h2>
+        <span class="idx-src">큰 주제 ${idxCountN}개 · 여호와의 증인 출판물 색인 참고</span>
+      </div>
       <div class="search-wrap">
         <span class="s-ic" aria-hidden="true">🔍</span>
-        <input id="studySearch" class="input" type="search" placeholder="제목·성구·태그·메모 검색" value="${esc(UI.studyQuery)}" aria-label="개인 연구 검색">
+        <input id="studySearch" class="input" type="search" placeholder="주제·성구·단어로 검색 (예: 기도)" value="${esc(UI.studyQuery)}" aria-label="개인 연구와 색인 주제 검색">
       </div>
-      <div class="pills" role="group" aria-label="개인 연구 분류 필터">${pills}</div>
+      <div class="idx-chips" role="group" aria-label="색인 큰 주제 필터">${idxChips}</div>
+      <div class="idx-actions">
+        <a class="btn soft idx-wol" id="studyWolLink" href="${esc(studyWolHref())}" target="_blank" rel="noopener" aria-label="워치타워 온라인 라이브러리에서 검색">wol.jw.org에서 검색 <span aria-hidden="true">→</span></a>
+        <span class="idx-hint" id="studyWolHint">${esc(studyWolHint())}</span>
+      </div>
+    </section>
+
+    <section class="idx-prompts" aria-label="색인 주제 묵상거리">
+      <div class="idx-prompts-head">
+        <h2 class="card-title">묵상·연구 거리</h2>
+        <span class="idx-count" id="studyPromptCount">${studyPromptCountText()}</span>
+      </div>
+      <div id="studyPrompts" class="idx-prompt-list">${studyPromptsHtml()}</div>
+    </section>
+
+    <div class="toolbar" id="studyTools">
+      <div class="pills" role="group" aria-label="내 기록 분류 필터">${pills}</div>
     </div>
 
     <div id="studyList" class="card-list">${studyListHtml()}</div>
@@ -7743,9 +7815,17 @@ function renderStudy() {
   </div>`;
 }
 
-function openStudyModal(id) {
+function openStudyModal(id, prefill) {
   const editing = id ? getItem('study', id) : null;
   const s = editing || { title: '', date: todayStr(), ref: '', cat: '개인 연구', memo: '', share: '', tags: [], pinned: false };
+  /* v6.2.0 · 색인 묵상거리에서 '＋ 내 연구로 담기'를 누르면 제목·성구·분류·질문을 미리 채워요 */
+  if (!editing && prefill && typeof prefill === 'object') {
+    if (prefill.title) s.title = prefill.title;
+    if (prefill.ref) s.ref = prefill.ref;
+    if (prefill.cat) s.cat = prefill.cat;
+    if (prefill.memo) s.memo = prefill.memo;
+    if (Array.isArray(prefill.tags)) s.tags = prefill.tags;
+  }
   const sCat = studyCatNorm(s.cat) || s.cat;
   const cats = TAXONOMY.studyCats.indexOf(sCat) === -1 && sCat ? [sCat].concat(TAXONOMY.studyCats) : TAXONOMY.studyCats;
   const tagText = studyTags(s).join(', ');
@@ -8262,7 +8342,6 @@ function openModal(title, bodyHtml, opts) {
 }
 function closeModal() {
   try { if (typeof dictateStop === 'function') dictateStop(); } catch (e) {}
-  try { pinSetupState = null; } catch (e) {}
   try { closePhotoViewer(); } catch (e) {}
   const root = $('#modalRoot');
   const wasOpen = root.classList.contains('open');
@@ -8615,7 +8694,7 @@ function buildCSV() {
   CO.qualDefs.forEach(d => { const q = coQualGet(d.k); if (q.s || q.note) rows.push(['8. 순회감독자 (자격)', d.title, q.at || '', q.s ? coStateLabel(q.s) : '', d.ref, q.note || '']); });
   allOf('cotalk').forEach(t => { const f = coTalkFields(t); const p = coTalkProgress(f); rows.push(['8. 순회감독자 (연설)', f.type + ' — ' + f.title, f.date || '', p.done + '/' + p.total + ' 단계', '배정 ' + f.minutes + '분 · ' + (f.verse || ''), [f.good ? '잘한 점: ' + f.good : '', f.improve ? '보완: ' + f.improve : ''].filter(Boolean).join(' / ')]); });
   allOf('cocare').forEach(c => { const f = coCareFields(c); rows.push(['8. 순회감독자 (임명·격려)', f.title, f.next || '', f.done ? '완료' : '미완료', f.cat, f.memo || '']); });
-  allOf('ai').forEach(h => rows.push(['AI 전파자 트레이닝', aiSitLabel(h.sit), h.created ? ymd(new Date(h.created)) : '', h.target || '', h.goal || '', h.reflection || '']));
+  allOf('ai').forEach(h => rows.push(['야외봉사 트레이닝', aiSitLabel(h.sit), h.created ? ymd(new Date(h.created)) : '', h.target || '', h.goal || '', h.reflection || '']));
   return '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
 }
 
@@ -9013,7 +9092,7 @@ function resetUiAfterRestore() {
   UI.taskDate = todayStr();
   UI.taskFilter = 'all';
   UI.broRoom = 'all'; UI.broFilter = 'all';
-  UI.studyQuery = ''; UI.studyFilter = 'all';
+  UI.studyQuery = ''; UI.studyFilter = 'all'; UI.studyIdx = 'all'; UI.idxPromptLimit = 6;
   UI.visitFilter = 'all';
   UI.memoFilter = 'all'; UI.eduFilter = 'all';
   UI.svcMonth = currentMonth(); UI.svcSel = null; UI.svcMonth = currentMonth();
@@ -9026,7 +9105,6 @@ function resetUiAfterRestore() {
   UI.reportMonth = null;
   if (rehRun) rehClose();
   UI._today = todayStr();
-  timer = loadTimer();
 }
 
 /* ---------- download & clipboard ---------- */
@@ -10435,7 +10513,6 @@ function backupBodyHtml() {
   return '<div class="bk-sheet" id="bkSheet">'
     + '<div class="bk-status"><span class="bk-status-k"><span class="bk-ic" aria-hidden="true">' + svgIcon('backup', 'ic-xs') + '</span>데이터 백업 · 복원 · 새로고침</span><span class="bk-status-v" id="bkStatus">' + esc(backupStatusText()) + '</span></div>'
     + bkMeterHtml()
-    + '<div id="bkLockSec">' + pinSectionHtml() + '</div>'
     + '<section class="bk-sec"><h3>저장 · 공유</h3>'
     +   '<div class="bk-steps">'
     +     '<button type="button" class="btn full bk-step" data-act="bk-share"><span class="bk-num" aria-hidden="true">1</span>파일 · 드라이브에 저장 (공유)</button>'
@@ -10807,10 +10884,6 @@ function handleAction(el) {
     case 'svc-next':    UI.svcMonth = shiftMonth(UI.svcMonth, 1); UI.svcSel = null; render(); return true;
     case 'svc-now':     UI.svcMonth = currentMonth(); UI.svcSel = null; render(); return true;
     case 'goal-edit':   openGoalModal(); return true;
-    case 'timer-start': timerStart(); return true;
-    case 'timer-pause': timerPause(); return true;
-    case 'timer-save':  timerSave(); return true;
-    case 'timer-reset': timerReset(); return true;
     case 'svc-edit':    openSvcModal(id); return true;
     case 'svc-del':     deleteSvc(id); return true;
     case 'svc-bar':     UI.svcSel = el.dataset.date || null; render(); return true;
@@ -10887,6 +10960,15 @@ function handleAction(el) {
       return true;
     }
     case 'study-filter': UI.studyFilter = v; render(); return true;
+    case 'study-idx-cat': UI.studyIdx = v || 'all'; UI.idxPromptLimit = STUDY_PROMPT_PAGE; render(); return true;
+    case 'study-more-prompts': {
+      UI.idxPromptLimit = ((UI.idxPromptLimit | 0) || STUDY_PROMPT_PAGE) + 12;
+      const pr = $('#studyPrompts'); if (pr) pr.innerHTML = studyPromptsHtml();
+      const pc = $('#studyPromptCount'); if (pc) pc.textContent = studyPromptCountText();
+      const nb = document.querySelector('[data-act="study-more-prompts"]'); if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) {} }
+      return true;
+    }
+    case 'study-add-prompt': openStudyModal(null, studyPromptPrefill(el.dataset.pid || '')); return true;
     case 'study-copy':   copyStudyShare(id); return true;
     /* v5.2.1 · 루틴 7일 창 이동 — ◀ 이전 7일(기록 조회) · ▶ 다음 7일(오늘 창이 끝) · 오늘로 돌아가기 */
     case 'week-prev': {
@@ -10930,7 +11012,7 @@ function handleAction(el) {
     case 'rv-del':  deleteRv(id); return true;
     case 'rv-ai':   rvCopyPrompt(id); return true;
 
-    /* v2.0 · AI 전파자(파이오니아) 트레이닝 */
+    /* v2.0 · 야외봉사 트레이닝 */
     case 'ai-copy':    aiCopyPrompt(); return true;
     case 'ai-reset':   aiResetForm(); return true;
     case 'ai-save':    aiSaveTraining(); return true;
@@ -11030,7 +11112,7 @@ function handleAction(el) {
     /* v4.0.0 · 야외봉사 메모 받아적기 · 글 정리 · 검색 초기화 */
     case 'dictate':     dictateToggle(el.dataset.target || ''); return true;
     case 'dict-clean':  dictateClean(el.dataset.target || ''); return true;
-    case 'study-reset': UI.studyQuery = ''; UI.studyFilter = 'all'; render(); return true;
+    case 'study-reset': UI.studyQuery = ''; UI.studyFilter = 'all'; UI.studyIdx = 'all'; UI.idxPromptLimit = STUDY_PROMPT_PAGE; render(); return true;
 
     /* v5.2.2 · 개인연구 루틴 순서 이동 (핸들 탭 팝오버) */
     case 'habit-move-up':   if (!el.disabled) moveHabitBy(el.dataset.k || '', -1); return true;
@@ -11052,13 +11134,6 @@ function handleAction(el) {
     case 'tp-toggle':       tpToggle(id, +el.dataset.n); return true;
     case 'tp-next':         tpNext(id); return true;
 
-    /* v4.0.0 · 앱 잠금 (4자리 PIN) */
-    case 'pin-key':        pinPadKey(el.dataset.d || ''); return true;
-    case 'pin-setup':      openPinSetup('set'); return true;
-    case 'pin-change':     openPinSetup('change'); return true;
-    case 'pin-off':        openPinSetup('off'); return true;
-    case 'pin-lock-now':   closeModal(); showPinLock(); return true;
-    case 'pin-hint-close': pinHintDismiss(); return true;
   }
   return false;
 }
@@ -11103,372 +11178,7 @@ function deleteAiRecord(id) {
   removeItemUndo('ai', id, '훈련 기록을 삭제했어요');
 }
 
-/* =====================================================================
- * v4.0.0 · 앱 잠금 — 4자리 PIN (Apple 스타일 잠금 화면 · 해시 저장)
- *   · ss_pin_lock = {salt, hash, enabled:true, autoLockMin:0, updatedAt}
- *   · 평문 PIN은 절대 저장하지 않습니다. salt:pin → SHA-256(crypto.subtle),
- *     미지원 환경은 순수 JS SHA-256 fallback.
- *   · 5회 연속 실패 → 30초 대기(카운트다운). 백업·스냅샷에는 담지 않고 복원에도 지워지지 않습니다.
- * ===================================================================== */
-const PIN_KEY = 'ss_pin_lock';
-const PIN_GUARD_KEY = 'ss_pin_guard';
-const PIN_HINT_KEY = 'ss_pin_hint_off';
-const PIN_MAX_FAILS = 5;
-const PIN_LOCKOUT_MS = 30000;
-let pinLockDigits = [];
-let pinLockBusy = false;
-let pinSetupState = null;
-let pinTimer = null;
-let pinGuard = (function () {
-  try {
-    const g = JSON.parse(sessionStorage.getItem(PIN_GUARD_KEY) || 'null');
-    if (g && typeof g === 'object') return { fails: Math.max(0, Number(g.fails) || 0), until: Number(g.until) || 0 };
-  } catch (e) {}
-  return { fails: 0, until: 0 };
-})();
-function pinRead() {
-  const o = getJ(PIN_KEY, null);
-  return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
-}
-function pinEnabled() {
-  const o = pinRead();
-  return !!(o && o.enabled === true && typeof o.salt === 'string' && o.salt && typeof o.hash === 'string' && o.hash);
-}
-function pinGuardSave() { try { sessionStorage.setItem(PIN_GUARD_KEY, JSON.stringify(pinGuard)); } catch (e) {} }
-function pinGuardReset() { pinGuard = { fails: 0, until: 0 }; pinGuardSave(); }
-function pinGuardLeft() { return Math.max(0, Math.ceil((pinGuard.until - Date.now()) / 1000)); }
-function pinHex(u8) { let s = ''; for (let i = 0; i < u8.length; i++) s += ('0' + u8[i].toString(16)).slice(-2); return s; }
-function pinSalt() {
-  try {
-    const a = new Uint8Array(16);
-    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
-    else for (let i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
-    return pinHex(a);
-  } catch (e) { return String(Date.now().toString(16)) + Math.floor(Math.random() * 1e9).toString(16); }
-}
-/* 순수 JS SHA-256 (ASCII 입력 전용 · crypto.subtle을 못 쓰는 환경용 fallback) */
-function pinSha256(ascii) {
-  function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
-  let mathPow = Math.pow, maxWord = mathPow(2, 32), result = '';
-  let words = [], asciiBitLength = ascii.length * 8;
-  let hash = pinSha256.h = pinSha256.h || [], k = pinSha256.k = pinSha256.k || [], primeCounter = k.length;
-  let isComposite = {};
-  for (let candidate = 2; primeCounter < 64; candidate++) {
-    if (!isComposite[candidate]) {
-      for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
-    }
-  }
-  ascii += '\x80';
-  while (ascii.length % 64 - 56) ascii += '\x00';
-  for (let i = 0; i < ascii.length; i++) {
-    const j = ascii.charCodeAt(i);
-    words[i >> 2] |= j << ((3 - i) % 4) * 8;
-  }
-  words[words.length] = ((asciiBitLength / maxWord) | 0);
-  words[words.length] = (asciiBitLength);
-  for (let j = 0; j < words.length;) {
-    const w = words.slice(j, j += 16), oldHash = hash.slice(0);
-    for (let i = 0; i < 64; i++) {
-      let w15 = w[i - 15], w2 = w[i - 2];
-      let a = hash[0], e = hash[4];
-      let temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
-        + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
-      let temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-      hash = [(temp1 + temp2) | 0].concat(hash);
-      hash[4] = (hash[4] + temp1) | 0;
-    }
-    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-  }
-  for (let i = 0; i < 8; i++) {
-    for (let j = 3; j + 1; j--) {
-      const b = (hash[i] >> (j * 8)) & 255;
-      result += ((b < 16) ? 0 : '') + b.toString(16);
-    }
-  }
-  return result;
-}
-async function pinDigest(pin, salt) {
-  const msg = String(salt) + ':' + String(pin);
-  try {
-    if (window.crypto && window.crypto.subtle && typeof TextEncoder === 'function') {
-      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
-      return 'sha256:' + pinHex(new Uint8Array(buf));
-    }
-  } catch (e) {}
-  return 'js256:' + pinSha256(msg);
-}
-async function pinVerify(pin) {
-  const o = pinRead();
-  if (!o || typeof o.salt !== 'string' || typeof o.hash !== 'string') return false;
-  const msg = o.salt + ':' + String(pin);
-  if (o.hash.indexOf('sha256:') === 0) {
-    try {
-      if (window.crypto && window.crypto.subtle && typeof TextEncoder === 'function') {
-        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
-        if ('sha256:' + pinHex(new Uint8Array(buf)) === o.hash) return true;
-      }
-    } catch (e) {}
-  }
-  /* fallback(또는 다른 환경에서 만든 해시)은 순수 JS SHA-256으로 대조 */
-  return ('js256:' + pinSha256(msg)) === o.hash || ('sha256:' + pinSha256(msg)) === o.hash;
-}
-async function pinSave(pin) {
-  const salt = pinSalt();
-  const hash = await pinDigest(pin, salt);
-  return setJ(PIN_KEY, { salt: salt, hash: hash, enabled: true, autoLockMin: 0, updatedAt: Date.now() });
-}
-/* ---------- 표시 도우미 ---------- */
-function pinSetMsg(scope, txt, kind) {
-  const el = document.getElementById(scope === 'lock' ? 'pinMsg' : 'pinSetupMsg');
-  if (!el) return;
-  el.textContent = txt || '';
-  el.className = 'pin-msg' + (kind ? ' ' + kind : '');
-}
-function pinPaintDots(id, n) {
-  const box = document.getElementById(id);
-  if (!box) return;
-  Array.prototype.forEach.call(box.children, (el, i) => { el.className = i < n ? 'on' : ''; });
-}
-function pinShakeEl(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.classList.remove('pin-shake');
-  try { void el.offsetWidth; } catch (e) {}
-  el.classList.add('pin-shake');
-  setTimeout(function () { try { el.classList.remove('pin-shake'); } catch (e) {} }, 460);
-}
-function pinPadHtml(scope) {
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'back', '0', 'ghost'];
-  return '<div class="pin-pad" id="' + (scope === 'lock' ? 'pinPad' : 'pinSetupPad') + '" role="group" aria-label="숫자 키패드">'
-    + keys.map(k => {
-      if (k === 'ghost') return '<span class="pin-key ghost" aria-hidden="true"></span>';
-      if (k === 'back') return '<button type="button" class="pin-key back" data-act="pin-key" data-d="back" aria-label="지우기">⌫</button>';
-      return '<button type="button" class="pin-key" data-act="pin-key" data-d="' + k + '" aria-label="' + k + '">' + k + '</button>';
-    }).join('')
-    + '</div>';
-}
-function pinGuardPaint(scope) {
-  const left = pinGuardLeft();
-  const locked = left > 0;
-  if (locked) pinSetMsg(scope, '너무 여러 번 틀렸어요 · ' + left + '초 후에 다시 시도할 수 있어요', 'err');
-  const pad = document.getElementById(scope === 'lock' ? 'pinPad' : 'pinSetupPad');
-  if (pad) Array.prototype.forEach.call(pad.querySelectorAll('button'), b => { b.disabled = locked; });
-  if (locked) {
-    if (scope === 'lock') { pinLockDigits = []; pinPaintDots('pinDots', 0); }
-    else if (pinSetupState) { pinSetupState.digits = []; pinPaintDots('pinSetupDots', 0); }
-  }
-}
-function pinGuardTick() {
-  if (pinTimer) return;
-  pinTimer = setInterval(function () {
-    const lockEl = document.getElementById('pinLock');
-    const setupEl = document.getElementById('pinSetup');
-    if (!lockEl && !setupEl) { clearInterval(pinTimer); pinTimer = null; return; }
-    if (pinGuard.until <= Date.now()) {
-      pinGuardReset();
-      if (lockEl) { pinGuardPaint('lock'); pinSetMsg('lock', '', ''); }
-      if (setupEl) { pinGuardPaint('setup'); pinSetMsg('setup', '', ''); }
-      clearInterval(pinTimer); pinTimer = null;
-      return;
-    }
-    pinGuardPaint(lockEl ? 'lock' : 'setup');
-  }, 500);
-}
-function pinGuardFail(scope) {
-  pinGuard.fails = (pinGuard.fails || 0) + 1;
-  if (pinGuard.fails >= PIN_MAX_FAILS) {
-    pinGuard.fails = 0; pinGuard.until = Date.now() + PIN_LOCKOUT_MS; pinGuardSave();
-    pinGuardPaint(scope); pinGuardTick();
-  } else {
-    pinGuardSave();
-    pinSetMsg(scope, 'PIN이 일치하지 않아요 · 남은 시도 ' + (PIN_MAX_FAILS - pinGuard.fails) + '회', 'err');
-  }
-}
-function pinGuardBlocked(scope) {
-  if (pinGuard.until > Date.now()) { pinGuardPaint(scope); pinGuardTick(); return true; }
-  if (pinGuard.until && pinGuard.until <= Date.now()) { pinGuardReset(); pinGuardPaint(scope); pinSetMsg(scope, '', ''); }
-  return false;
-}
-/* ---------- 잠금 화면 ---------- */
-function pinPadKey(d) {
-  if (document.getElementById('pinLock')) pinLockKey(d);
-  else if (document.getElementById('pinSetup')) pinSetupKey(d);
-}
-function pinLockKey(d) {
-  if (pinLockBusy) return;
-  if (pinGuardBlocked('lock')) return;
-  if (d === 'back') { pinLockDigits.pop(); pinPaintDots('pinDots', pinLockDigits.length); return; }
-  if (!/^[0-9]$/.test(String(d)) || pinLockDigits.length >= 4) return;
-  pinLockDigits.push(String(d));
-  pinPaintDots('pinDots', pinLockDigits.length);
-  pinSetMsg('lock', '', '');
-  if (pinLockDigits.length === 4) pinLockSubmit();
-}
-async function pinLockSubmit() {
-  if (pinLockBusy) return;
-  pinLockBusy = true;
-  const pin = pinLockDigits.join('');
-  let ok = false;
-  try { ok = await pinVerify(pin); } catch (e) { ok = false; }
-  pinLockBusy = false;
-  if (ok) {
-    pinLockDigits = []; pinGuardReset();
-    hidePinLock();
-    return;
-  }
-  pinLockDigits = [];
-  pinPaintDots('pinDots', 0);
-  pinShakeEl('pinDots');
-  pinGuardFail('lock');
-}
-function showPinLock() {
-  if (document.getElementById('pinLock')) return;
-  pinLockDigits = []; pinLockBusy = false;
-  const ov = document.createElement('div');
-  ov.id = 'pinLock';
-  ov.setAttribute('role', 'dialog');
-  ov.setAttribute('aria-modal', 'true');
-  ov.setAttribute('aria-label', '앱 잠금 — PIN 4자리 입력');
-  ov.innerHTML = '<div class="pin-card" tabindex="-1">'
-    + '<img class="pin-logo" src="apple-touch-icon.png" alt="" width="72" height="72">'
-    + '<h2 class="pin-title">영적 스케줄</h2>'
-    + '<p class="pin-sub" id="pinSub">PIN 4자리를 입력하세요</p>'
-    + '<div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
-    + '<p class="pin-msg" id="pinMsg" role="alert" aria-live="assertive"></p>'
-    + pinPadHtml('lock')
-    + '<p class="pin-foot">이 기기에만 · PIN은 해시로만 저장</p>'
-    + '</div>';
-  document.body.appendChild(ov);
-  document.documentElement.setAttribute('data-locked', '1');
-  const app = document.getElementById('app'); if (app) app.setAttribute('inert', '');
-  const mr = document.getElementById('modalRoot'); if (mr) mr.setAttribute('inert', '');
-  pinPaintDots('pinDots', 0);
-  if (pinGuard.until > Date.now()) { pinGuardPaint('lock'); pinGuardTick(); }
-  try { const c = ov.querySelector('.pin-card'); if (c) setTimeout(function () { try { c.focus({ preventScroll: true }); } catch (e) {} }, 60); } catch (e) {}
-}
-function hidePinLock() {
-  const el = document.getElementById('pinLock');
-  if (el && el.parentNode) el.parentNode.removeChild(el);
-  document.documentElement.removeAttribute('data-locked');
-  const app = document.getElementById('app'); if (app) app.removeAttribute('inert');
-  const mr = document.getElementById('modalRoot'); if (mr) mr.removeAttribute('inert');
-  if (pinTimer) { clearInterval(pinTimer); pinTimer = null; }
-  const view = document.getElementById('view'); if (view) { try { view.focus({ preventScroll: true }); } catch (e) {} }
-}
-/* ---------- 홈 안내 배너 · 백업 모달 섹션 ---------- */
-function pinHintOff() { try { return sessionStorage.getItem(PIN_HINT_KEY) === '1'; } catch (e) { return false; } }
-function pinHintDismiss() { try { sessionStorage.setItem(PIN_HINT_KEY, '1'); } catch (e) {} render(); }
-function pinBannerHtml() {
-  if (pinEnabled() || pinHintOff()) return '';
-  return '<div class="card pin-hint" role="note" aria-label="앱 잠금 안내">'
-    + '<span class="pin-hint-ic" aria-hidden="true">' + svgIcon('lock') + '</span>'
-    + '<span class="pin-hint-txt"><b>앱 잠금(PIN 4자리)</b>을 설정하면 이 기기에서 앱을 열 때 PIN을 먼저 물어요.</span>'
-    + '<span class="pin-hint-act"><button type="button" class="btn soft" data-act="pin-setup">설정하기</button>'
-    + '<button type="button" class="btn ghost" data-act="pin-hint-close" aria-label="앱 잠금 안내 닫기">닫기</button></span>'
-    + '</div>';
-}
-function pinSectionHtml() {
-  const o = pinRead();
-  const on = pinEnabled();
-  return '<section class="bk-sec bk-lock-sec" aria-label="앱 잠금">'
-    + '<h3>🔒 앱 잠금 (4자리 PIN)</h3>'
-    + (on
-      ? '<p class="bk-hint">앱 잠금이 켜져 있어요' + (o && o.updatedAt ? ' · 최근 변경 ' + esc(fmtDateShort(ymd(new Date(o.updatedAt)))) : '') + '. 앱을 열거나 새로고침할 때마다 PIN 4자리를 확인해요. 지금 잠그기로 바로 잠글 수도 있어요.</p>'
-        + '<div class="pin-sec-acts">'
-        +   '<button type="button" class="btn full" data-act="pin-lock-now">🔒 지금 잠그기</button>'
-        +   '<button type="button" class="btn soft" data-act="pin-change">PIN 변경</button>'
-        +   '<button type="button" class="btn ghost" data-act="pin-off">잠금 해제</button>'
-        + '</div>'
-      : '<p class="bk-hint">지금은 잠금이 꺼져 있어요. 4자리 PIN을 설정하면 이 기기에서 앱을 열 때 PIN을 먼저 물어요. PIN은 해시로만 저장되고 백업 파일에는 담기지 않아요.</p>'
-        + '<div class="pin-sec-acts"><button type="button" class="btn full" data-act="pin-setup">🔒 앱 잠금 PIN 설정</button></div>')
-    + '</section>';
-}
-function pinRefreshBackupSec() {
-  const w = document.getElementById('bkLockSec');
-  if (w) w.innerHTML = pinSectionHtml();
-}
-/* ---------- 설정 · 변경 · 해제 모달 ---------- */
-function pinSetupBodyHtml() {
-  return '<div class="pin-setup" id="pinSetup">'
-    + '<div class="pin-setup-head"><span class="pin-setup-ic" aria-hidden="true">🔒</span><div><p class="pin-setup-title" id="pinSetupSub">새로 사용할 4자리 숫자를 입력하세요</p>'
-    + '<p class="pin-setup-note">PIN은 해시로만 저장되고, 백업 파일에는 담기지 않아요. 숫자 키(0~9)와 Backspace로도 입력할 수 있어요.</p></div></div>'
-    + '<div class="pin-dots" id="pinSetupDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
-    + '<p class="pin-msg" id="pinSetupMsg" role="alert" aria-live="assertive"></p>'
-    + pinPadHtml('setup')
-    + '</div>';
-}
-function openPinSetup(mode) {
-  mode = (mode === 'change' || mode === 'off') ? mode : 'set';
-  pinSetupState = { mode: mode, step: mode === 'set' ? 'new' : 'current', first: '', digits: [], busy: false };
-  const titles = { set: '앱 잠금 PIN 설정', change: 'PIN 변경', off: '앱 잠금 해제' };
-  const subs = {
-    set: '새로 사용할 4자리 숫자를 입력하세요',
-    change: '지금 사용하는 PIN 4자리를 입력하세요',
-    off: '지금 사용하는 PIN 4자리를 입력하세요'
-  };
-  openModal(titles[mode], pinSetupBodyHtml(), {
-    focus: false,
-    initialFocus: '#pinSetupPad .pin-key',
-    onMount() {
-      const sub = document.getElementById('pinSetupSub'); if (sub) sub.textContent = subs[mode];
-      pinPaintDots('pinSetupDots', 0);
-      if (pinGuard.until > Date.now()) { pinGuardPaint('setup'); pinGuardTick(); }
-    }
-  });
-}
-function pinSetupSub(txt) { const el = document.getElementById('pinSetupSub'); if (el) el.textContent = txt; }
-function pinSetupPaint() { if (pinSetupState) pinPaintDots('pinSetupDots', pinSetupState.digits.length); }
-function pinSetupKey(d) {
-  const s = pinSetupState; if (!s || s.busy) return;
-  if (pinGuardBlocked('setup')) return;
-  if (d === 'back') { s.digits.pop(); pinSetupPaint(); return; }
-  if (!/^[0-9]$/.test(String(d)) || s.digits.length >= 4) return;
-  s.digits.push(String(d)); pinSetupPaint(); pinSetMsg('setup', '', '');
-  if (s.digits.length === 4) pinSetupSubmit();
-}
-async function pinSetupSubmit() {
-  const s = pinSetupState; if (!s || s.busy) return;
-  const pin = s.digits.join('');
-  if (s.step === 'current') {
-    s.busy = true;
-    let ok = false; try { ok = await pinVerify(pin); } catch (e) { ok = false; }
-    s.busy = false;
-    s.digits = []; pinSetupPaint();
-    if (!ok) { pinShakeEl('pinSetupDots'); pinGuardFail('setup'); return; }
-    pinGuardReset();
-    if (s.mode === 'off') {
-      delRaw(PIN_KEY);
-      closeModal(); pinRefreshBackupSec(); render();
-      toast('앱 잠금을 해제했어요');
-      return;
-    }
-    s.step = 'new'; s.first = '';
-    pinSetupSub('새로 사용할 4자리 숫자를 입력하세요'); pinSetMsg('setup', '', '');
-    return;
-  }
-  if (s.step === 'new') {
-    s.first = pin; s.step = 'confirm'; s.digits = []; pinSetupPaint();
-    pinSetMsg('setup', '', ''); pinSetupSub('한 번 더 입력해 확인하세요');
-    return;
-  }
-  if (pin !== s.first) {
-    s.step = 'new'; s.first = ''; s.digits = []; pinSetupPaint();
-    pinShakeEl('pinSetupDots');
-    pinSetMsg('setup', '두 번 입력한 PIN이 서로 달라요. 처음부터 다시 입력해 주세요', 'err');
-    pinSetupSub('새로 사용할 4자리 숫자를 입력하세요');
-    return;
-  }
-  s.busy = true;
-  const saved = await pinSave(pin);
-  s.busy = false;
-  if (!saved) { pinSetMsg('setup', '저장 공간이 부족해 PIN을 저장하지 못했어요', 'err'); return; }
-  pinGuardReset();
-  s.digits = []; pinSetupPaint();
-  closeModal(); pinRefreshBackupSec(); render();
-  toast('앱 잠금 PIN을 설정했어요 · 다음부터 앱을 열 때 PIN을 물어요');
-}
+/* v6.2.0 · 앱 잠금(PIN) 기능 삭제 — 예전 저장값(ss_pin_lock·ss_pin_guard·ss_pin_hint_off)은 읽지 않고 조용히 무시합니다. */
 
 /* =====================================================================
  * v4.0.0 · 야외봉사 메모 받아적기(Dictation) · 글 정리 · 글자수
@@ -11698,7 +11408,7 @@ document.addEventListener('input', e => {
   if (el.id === 'studySearch') {
     UI.studyQuery = el.value;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => { const list = $('#studyList'); if (list) list.innerHTML = studyListHtml(); }, 120);
+    searchTimer = setTimeout(studyFilterRefresh, 120);
     return;
   }
   if (el.id === 'aiSit' || el.id === 'aiTarget' || el.id === 'aiInterest' || el.id === 'aiConvo' || el.id === 'aiGoal') {
@@ -11711,7 +11421,6 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'taskDate') { UI.taskDate = el.value || todayStr(); render(); return; }
-  if (el.id === 'timerType') { timer.type = el.value; saveTimer(); return; }
   if (el.id === 'studyGoalInput') {
     const n = Math.min(99, Math.max(0, parseInt(el.value, 10) || 0));
     setRaw(KEYS.studyGoal, String(n));
@@ -11756,13 +11465,6 @@ window.addEventListener('pagehide', () => { flushNote(); flushCoNote(); flushWkN
 
 /* ---------- keyboard: Esc closes the picker/modal · Tab stays inside the dialog ---------- */
 document.addEventListener('keydown', e => {
-  /* v4.0.0 · PIN 잠금 화면: 숫자(0~9) · Backspace 키 입력 (iPad 외장 키보드) */
-  if (document.getElementById('pinLock')) {
-    if (e.key === 'Tab') return;
-    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinPadKey(e.key); return; }
-    if (e.key === 'Backspace') { e.preventDefault(); pinPadKey('back'); return; }
-    e.preventDefault(); return;
-  }
   /* v3.0.4 · 사진 확대 뷰어가 열려 있으면 Esc로 먼저 닫아요 */
   const pvOv = document.getElementById('photoViewer');
   if (pvOv && e.key === 'Escape') { e.preventDefault(); closePhotoViewer(); return; }
@@ -12285,7 +11987,7 @@ function mwAddSamples() {
 const SEED_TYPE_LABELS = {
   task: '오늘 할 일', svc: '야외봉사', visit: '양치는 방문', brother: '지원그룹',
   memo: '신권대회', study: '개인연구', talk: '신권 연설', room: '지원그룹 방',
-  rv: '재방문', ai: 'AI 훈련', cotalk: '순회감독자 연설', cocare: '순회감독자 임명·격려'
+  rv: '재방문', ai: '야외봉사 트레이닝', cotalk: '순회감독자 연설', cocare: '순회감독자 임명·격려'
 };
 function seedCleanupScan() {
   const removed = [];
@@ -12605,9 +12307,6 @@ function svcSparkCardHtml(month) {
   /* 4. Navigation (7 tabs: 0 overview + 6 sections) */
   buildNav();
 
-  /* 4b. v4.0.0 · PIN 잠금이 켜져 있으면 앱을 가린 채 잠금 화면을 먼저 띄워요 (저장값 쓰기 0) */
-  if (pinEnabled()) showPinLock();
-
   /* 5. v2.1 · 지난 미완료는 기본적으로 배너로 제안 (로드 시 쓰기 0회).
    *    자동 이월(ss_auto_rollover='1')을 켠 경우에만 오늘로 옮기고 Undo 토스트 */
   const autoRes = autoRolloverOn() ? autoCarryTasks() : { count: 0, snap: null };
@@ -12618,13 +12317,6 @@ function svcSparkCardHtml(month) {
   if (autoRes.count > 0) {
     setTimeout(() => undoCarryToast(autoRes), 350);
   }
-
-  /* 7. Stopwatch ticker (display only — never writes storage on tick; idle when not running) */
-  setInterval(() => {
-    if (!timer.running) return;
-    const digits = $('#tDigits');
-    if (digits) digits.textContent = fmtClock(timerElapsed());
-  }, 500);
 
   /* 8. Midnight rollover watcher (date change → auto carry-over + re-render) */
   setInterval(() => {
@@ -12653,9 +12345,6 @@ function svcSparkCardHtml(month) {
       const resNow = autoRolloverOn() ? autoCarryTasks() : { count: 0, snap: null };
       render();
       if (resNow.count > 0) undoCarryToast(resNow);
-    } else if (timer.running) {
-      const d = $('#tDigits');
-      if (d) d.textContent = fmtClock(timerElapsed());
     }
   });
 })();
