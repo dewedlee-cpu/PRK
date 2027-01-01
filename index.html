@@ -3632,6 +3632,13 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
 }
 </style>
 <!-- =====================================================================
+ * v6.3.0 · 2027-01-01
+ *   · 오늘 할 일 — 매일 반복(dailyRepeat): 수정 모달 '반복 → 매일 반복' 토글, 행에 '매일 반복' 배지
+ *   · 기본 매일 반복 4종: 성경읽기 (30분) · 기도 (30분) · 집회준비 (30분) · 연설준비 (3시간) — 날짜마다 정확히 1개 자동 생성(중복 0)
+ *   · 개인연구 주간 루틴 7종: 성경읽기 (30분) · 기도 (30분) · 집회준비 (30분) · 연설준비 (3시간) · 가족 숭배(월) · 개인 연구 · 동영상 · 1개
+ *   · 새 저장 키 1개: ss_repeat_v1 (반복 템플릿) · 기존 저장값 59개 무변경
+ * ===================================================================== -->
+<!-- =====================================================================
  * v6.2.0 · 2027-01-01
  *   · 앱 잠금(PIN) 삭제 — 열면 곧바로 홈, 잠금 화면·안내 배너 없음 (옛 ss_pin_lock 값은 조용히 무시)
  *   · 홈 오늘의 묵상 — wol.jw.org에서 확인한 격려 성구·해설 30편 (출처·링크)
@@ -3716,6 +3723,40 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
   .rb-worship{padding:7px 10px 9px}
 }
 </style>
+<style id="v630-style">
+/* =====================================================================
+ * v6.3.0 · 오늘 할 일 — 매일 반복 배지 + 수정 모달 '반복 → 매일 반복' 토글
+ * ===================================================================== */
+.rep-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:1px 8px 1px 6px;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap}
+.rep-chip > span{white-space:nowrap}
+.rep-chip .ic-svg{width:12px;height:12px;flex:0 0 auto}
+.task-row.done .rep-chip{color:var(--muted);border-color:var(--line)}
+.rep-field{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-top:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.rep-field-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rep-field-k{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.rep-field-h{font-size:11.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.rep-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.rep-toggle:active{transform:scale(.97)}
+.rep-toggle-dot{position:relative;flex:0 0 auto;width:30px;height:18px;border-radius:999px;background:var(--line-strong);transition:background .16s ease}
+.rep-toggle-dot::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .16s ease}
+.rep-toggle[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.rep-toggle[aria-checked="true"] .rep-toggle-dot{background:var(--accent)}
+.rep-toggle[aria-checked="true"] .rep-toggle-dot::after{transform:translateX(12px)}
+.rep-toggle-st{min-width:2.1em;text-align:right;font-size:11.5px;font-weight:800}
+@media(max-width:420px){
+  .rep-field{flex-wrap:wrap}
+  .rep-toggle{flex:1 1 100%;justify-content:center}
+}
+/* 넓은 화면(≥1024)에서도 반복 항목은 제목이 잘리지 않는 2줄 배치: 제목·배지 / 우선순위·분류·관리 버튼 */
+@media(min-width:1024px){
+  .home-main .today-card .task-row.has-rep{flex-wrap:wrap;align-items:flex-start;gap:0 4px;min-height:0;padding:8px 8px 8px 12px}
+  .home-main .today-card .task-row.has-rep .t-main{display:block;flex:1 1 auto;min-width:0;padding:3px 6px 2px 6px}
+  .home-main .today-card .task-row.has-rep .t-text{flex:0 1 auto;white-space:normal;overflow:visible;text-overflow:clip;padding:0}
+  .home-main .today-card .task-row.has-rep .t-chips{flex-wrap:wrap;margin-top:4px}
+  .home-main .today-card .task-row.has-rep .t-meta{display:flex;flex:0 0 100%;width:auto;margin-left:0;padding:0 2px 0 0}
+  .home-main .today-card .task-row.has-rep .t-handle{align-self:flex-start;margin:-4px -4px -4px 0}
+}
+</style>
 
 </head>
 <body>
@@ -3736,7 +3777,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
         <button type="button" class="top-btn" id="railReload" aria-label="저장 후 새로고침"><span class="ic" data-ic="reload" aria-hidden="true"></span><span>새로고침</span></button>
         <button type="button" class="top-btn" id="railTheme" aria-label="다크 테마로 바꾸기"><span class="ic" data-ic="moon" aria-hidden="true"></span><span>다크</span></button>
       </div>
-      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.2.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
+      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.3.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
     </div>
   </aside>
 
@@ -3755,7 +3796,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
       </div>
     </header>
     <main class="view" id="view" tabindex="-1"></main>
-    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.2.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
+    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.3.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
   </div>
 
   <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
@@ -3786,7 +3827,7 @@ const APP_CONFIG = {
   appName: '영적 스케줄',
   tagline: '영적 스케줄 · 파이오니아·장로 대시보드',
   motto: '하나님의 뜻을 행하는 사람은 영원히 남아 있습니다',
-  version: '6.2.0',
+  version: '6.3.0',
   backupSchema: 'spiritual-schedule',
   backupVersion: 2,
   defaultGoalMin: 50 * 60,            // 50시간 (정규 파이오니아 기본값)
@@ -3843,6 +3884,8 @@ const ICONS = {
   mic:    '<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0"/><path d="M12 17.8v3.1"/><path d="M8.7 20.9h6.6"/>',
   mywork:'<rect x="5" y="4.6" width="14" height="16" rx="3.2"/><path d="M9.2 4.6V3.4a1.4 1.4 0 0 1 1.4-1.4h2.8a1.4 1.4 0 0 1 1.4 1.4v1.2"/><path d="m8.9 12.5 2 2 4.2-4.2"/><path d="M8.9 16.8h6.2"/>',
   target: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+  /* v6.3.0 · 매일 반복 배지 아이콘 (원형 화살표) */
+  repeat: '<path d="M4.2 12a7.8 7.8 0 0 1 13.4-5.4L20 9"/><path d="M20 4.6V9h-4.4"/><path d="M19.8 12a7.8 7.8 0 0 1-13.4 5.4L4 15"/><path d="M4 19.4V15h4.4"/>',
   lock:   '<rect x="5" y="10.6" width="14" height="10" rx="2.4"/><path d="M8.2 10.6V7.9a3.8 3.8 0 0 1 7.6 0v2.7"/>'
 };
 function svgIcon(name, cls) {
@@ -3880,7 +3923,8 @@ const KEYS = {
   autoRollover: 'ss_auto_rollover',      // v2.1 · '1'이면 앱 로드 시 지난 미완료를 오늘로 자동 이월
   evening: date => 'ss_evening_' + date, // v2.2 · 저녁 하루 마감 감사·기도 1줄 (plain text)
   journal: date => 'ss_journal_' + date, // v3.0.2 · 하루 기록 JSON { goal, reflection, updatedAt }
-  rehearsal: id => 'co_prep_rehearsal_' + id  // v2.2 · 연설 리허설 시간 배분 (JSON {total,intro,body,concl})
+  rehearsal: id => 'co_prep_rehearsal_' + id, // v2.2 · 연설 리허설 시간 배분 (JSON {total,intro,body,concl})
+  repeat: 'ss_repeat_v1'               // v6.3.0 · 매일 반복 템플릿 (JSON {v:1,seeded:true,templates:[...]})
 };
 
 /* ---------- 3. Defaults & taxonomy (edit labels here to rename anything) ---------- */
@@ -3931,11 +3975,16 @@ const TAXONOMY = {
    * v5.2.5 · '개인 연구/묵상' → '개인 연구' · '동영상 시청 · 1시간' → '동영상 · 1개'
    *          '가족 숭배'는 onlyWeekday: 1 (월요일) 전용 — 다른 요일은 칸 비활성·신규 체크 불가, 주간 분모에서도 월요일 칸만 셈
    * v6.1.0 · '집회 예습(mid)' 항목을 루틴에서 제외 (루틴 5종: 가족 숭배·성경 읽기·집회 준비·개인 연구·동영상)
-   *          저장된 옛 mid·we 값은 지우지 않고 그대로 보존(복원·내보내기 호환). 화면·분모에서만 제외 — 주간 분모 4종×7일 + 월요일 1 = 29 */
+   *          저장된 옛 mid·we 값은 지우지 않고 그대로 보존(복원·내보내기 호환). 화면·분모에서만 제외
+   * v6.3.0 · 개인연구 주간 루틴 7종 — 성경읽기 (30분)·기도 (30분)·집회준비 (30분)·연설준비 (3시간) + 가족 숭배(월요일)·개인 연구·동영상 · 1개
+   *          기존 저장 키(read·meet·study·video·family)는 그대로 쓰고 라벨만 맞췄다. 새 키는 prayer·talk 뿐(지금까지 저장값에 없음 → 손실 0)
+   *          주간 분모 = 6종×7일 + 가족 숭배 월요일 1 = 43회 (요일 전용은 가능한 칸만 셈) */
   studyHabits: [
+    { k: 'read',   label: '성경읽기 (30분)',  icon: '📖' },
+    { k: 'prayer', label: '기도 (30분)',      icon: '🙏' },
+    { k: 'meet',   label: '집회준비 (30분)',  icon: '📝' },
+    { k: 'talk',   label: '연설준비 (3시간)', icon: '🎤' },
     { k: 'family', label: '가족 숭배',        icon: '🏡', onlyWeekday: 1 },
-    { k: 'read',   label: '성경 읽기',        icon: '📖' },
-    { k: 'meet',   label: '집회 준비',        icon: '📝' },
     { k: 'study',  label: '개인 연구',        icon: '🕯️' },
     { k: 'video',  label: '동영상',           icon: '🎬', extra: '1개' }
   ],
@@ -4491,11 +4540,11 @@ function renderHome() {
   const goal = goalMin();
   const svcPct = goal > 0 ? Math.round(monthMin / goal * 100) : 0;
 
-  /* --- 오늘 성서읽기 1줄 원탭 칩 (모바일: 인사 옆 / 넓은 화면: 오른쪽 열) --- */
+  /* --- 오늘 성경읽기 (30분) 1줄 원탭 칩 (모바일: 인사 옆 / 넓은 화면: 오른쪽 열) --- */
   const habitOn = !!habitOf(today).read;
   const habitBtn = (cls) =>
-    '<button type="button" class="ht-habit ' + cls + (habitOn ? ' on' : '') + '" data-act="habit-toggle" data-date="' + today + '" data-k="read" aria-pressed="' + habitOn + '" aria-label="오늘 성서읽기 ' + (habitOn ? '체크 해제' : '완료 표시') + '">'
-    + '<span class="ht-hb-box" aria-hidden="true">' + (habitOn ? '✓' : '') + '</span><span>오늘 성서읽기</span></button>';
+    '<button type="button" class="ht-habit ' + cls + (habitOn ? ' on' : '') + '" data-act="habit-toggle" data-date="' + today + '" data-k="read" aria-pressed="' + habitOn + '" aria-label="오늘 성경읽기 (30분) ' + (habitOn ? '체크 해제' : '완료 표시') + '">'
+    + '<span class="ht-hb-box" aria-hidden="true">' + (habitOn ? '✓' : '') + '</span><span>오늘 성경읽기 (30분)</span></button>';
 
   /* v3.0.2 · 오늘의 묵상 (날짜 기준 매일 교체) + 오늘의 목표(1문장 · v5.2.5) */
   const dq = todayQuote(today);
@@ -4874,11 +4923,13 @@ function taskRowHtml(t, idx, len, ctx) {
   const today = todayStr();
   const st = dueState(t);
   const carry = (t.carryCount || 0) > 0 ? '<span class="carry-chip">→ 이월 ' + t.carryCount + '일</span>' : '';
+  const repChip = t.dailyRepeat ? '<span class="rep-chip">' + svgIcon('repeat', 'ic-xs') + '<span>매일 반복</span></span>' : '';
   const deferTarget = t.date < today ? '오늘' : (t.date === today ? '내일' : '다음 날');
   const defer = t.done ? '' : '<button type="button" class="tap flag-btn" data-act="task-defer" data-id="' + t.id + '" aria-label="' + deferTarget + '로 옮기기"><span class="bdg defer">→ ' + deferTarget + '</span></button>';
   const fsym = '<span class="fsym" aria-hidden="true">' + (t.done ? '✓' : '□') + '</span>';
-  const chips = fsym + (t.seed ? '<span class="seed-tag">예시</span>' : '') + dueChipHtml(t) + carry + defer;
+  const chips = fsym + repChip + (t.seed ? '<span class="seed-tag">예시</span>' : '') + dueChipHtml(t) + carry + defer;
   const rowCls = 'task-row tier-' + tierKey + (t.done ? ' done' : '') + (UI.justToggled === t.id ? ' just' : '')
+    + (t.dailyRepeat ? ' has-rep' : '')
     + (!t.done && (t.carryCount || 0) > 0 ? ' is-carry' : '') + (st === 'overdue' ? ' is-overdue' : '');
   const showRank = sort !== 'due';
   const upDisabled = sort === 'priority' ? info.pos <= 1 : idx === 0;
@@ -4984,6 +5035,131 @@ function insertTaskOrdered(item) {
     allIds.push(item.id);
   }
   setIds('task', allIds);
+}
+
+/* =====================================================================
+ * v6.3.0 · 오늘 할 일 — 매일 반복 (dailyRepeat)
+ *   · 반복 템플릿은 새 저장 키 ss_repeat_v1 하나에 모은다: { v:1, seeded:true, templates:[{id,text,tier,cat,due,created,builtin?,lastSpawnedDate?}] }
+ *   · 날짜마다의 오늘 사본 id = 'tr' + YYYYMMDD + '_' + 템플릿id (결정론적) → 같은 날을 몇 번을 열어도 정확히 1개
+ *   · 사본에는 dailyRepeat:true · repeatSourceId:템플릿id 를 남긴다. 어제 사본·완료 상태는 건드리지 않는다
+ *   · 반복을 끄거나 반복 항목을 삭제하면 템플릿이 빠져 다음 날부터 생성되지 않는다
+ * ===================================================================== */
+const DAILY_REPEAT_DEFAULTS = [
+  { id: 'rk_bible30',  text: '성경읽기 (30분)',  tier: 1, cat: '개인 연구' },
+  { id: 'rk_prayer30', text: '기도 (30분)',      tier: 1, cat: '개인 연구' },
+  { id: 'rk_meet30',   text: '집회준비 (30분)',  tier: 2, cat: '회중·장로' },
+  { id: 'rk_talk180',  text: '연설준비 (3시간)', tier: 2, cat: '회중·장로' }
+];
+function sanitizeRepeatState(raw) {
+  const out = { v: 1, seeded: false, templates: [] };
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  out.seeded = !!raw.seeded;
+  (Array.isArray(raw.templates) ? raw.templates : []).forEach(function (t) {
+    if (!t || typeof t !== 'object' || Array.isArray(t)) return;
+    const id = safeId(String(t.id == null ? '' : t.id));
+    const text = String(t.text == null ? '' : t.text).trim().slice(0, 120);
+    if (!id || !text) return;
+    if (out.templates.some(function (x) { return x.id === id; })) return;
+    const tpl = {
+      id: id, text: text,
+      tier: [1, 2, 3].indexOf(Number(t.tier)) >= 0 ? Number(t.tier) : 2,
+      cat: String(t.cat == null ? '' : t.cat).trim().slice(0, 60) || '기타',
+      due: /^\d{2}:\d{2}$/.test(String(t.due || '')) ? String(t.due) : '',
+      created: Number(t.created) || 0,
+      builtin: !!t.builtin
+    };
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(t.lastSpawnedDate || ''))) tpl.lastSpawnedDate = String(t.lastSpawnedDate);
+    out.templates.push(tpl);
+  });
+  return out;
+}
+function repeatState() { return sanitizeRepeatState(getJ(KEYS.repeat, null)); }
+function saveRepeatState(st) {
+  return setJ(KEYS.repeat, {
+    v: 1, seeded: !!st.seeded,
+    templates: (st.templates || []).map(function (t) {
+      const o = { id: t.id, text: t.text, tier: t.tier, cat: t.cat, due: t.due || '', created: t.created || 0 };
+      if (t.builtin) o.builtin = true;
+      if (t.lastSpawnedDate) o.lastSpawnedDate = t.lastSpawnedDate;
+      return o;
+    })
+  });
+}
+function repeatDayId(date, tplId) { return ('tr' + String(date || '').replace(/-/g, '') + '_' + tplId).slice(0, 64); }
+function repeatTemplateById(st, id) { return (st.templates || []).filter(function (x) { return x.id === id; })[0] || null; }
+/* 기본 매일 반복 4종을 한 번만 템플릿에 넣는다 (이미 있는 id·같은 제목은 다시 넣지 않는다) */
+function seedDefaultDailyRepeats(st) {
+  let changed = false;
+  if (!st.seeded) {
+    DAILY_REPEAT_DEFAULTS.forEach(function (d) {
+      if (st.templates.some(function (x) { return x.id === d.id || x.text === d.text; })) return;
+      st.templates.push({ id: d.id, text: d.text, tier: d.tier, cat: d.cat, due: '', created: Date.now(), builtin: true });
+    });
+    st.seeded = true;
+    changed = true;
+  }
+  return changed;
+}
+/* 날짜(date)의 오늘 할 일에 반복 템플릿마다 사본을 정확히 1개 만든다. 만든 개수를 돌려준다. */
+function spawnDailyRepeats(date) {
+  date = date || todayStr();
+  if (!parseYmd(date)) return 0;
+  const st = repeatState();
+  let changed = seedDefaultDailyRepeats(st);
+  if (!st.templates.length) { if (changed) saveRepeatState(st); return 0; }
+  const have = {};
+  idsOf('task').forEach(function (id) {
+    const t = getItem('task', id);
+    if (t && t.date === date && t.repeatSourceId) have[t.repeatSourceId] = true;
+  });
+  const fresh = [];
+  st.templates.forEach(function (tpl) {
+    if (have[tpl.id]) { if (tpl.lastSpawnedDate !== date) { tpl.lastSpawnedDate = date; changed = true; } return; }
+    if (tpl.lastSpawnedDate === date) return; /* 이 날짜 몫은 이미 만들었음 (예: 그 사본을 내일로 옮겼을 때) */
+    const id = repeatDayId(date, tpl.id);
+    if (getItem('task', id)) { tpl.lastSpawnedDate = date; changed = true; return; }
+    const item = {
+      id: id, text: tpl.text, tier: tpl.tier || 2, cat: tpl.cat || '기타', due: tpl.due || '',
+      date: date, done: false, doneAt: null, carryCount: 0, rank: 0, seed: false,
+      created: Date.now(), dailyRepeat: true, repeatSourceId: tpl.id
+    };
+    if (!setJ(SCHEMA.task.itemKey(id), item)) return;
+    fresh.push(item);
+    tpl.lastSpawnedDate = date;
+    changed = true;
+  });
+  if (fresh.length) {
+    const arr = idsOf('task');
+    fresh.forEach(function (it) { if (arr.indexOf(it.id) === -1) arr.push(it.id); });
+    setIds('task', arr);
+    materializeRanks(date, { last: fresh.map(function (x) { return x.id; }) });
+  }
+  if (changed) saveRepeatState(st);
+  return fresh.length;
+}
+/* 수정 모달의 반복 토글을 항목에 적용한다. on=true면 템플릿 생성/갱신, on=false면 템플릿 제거(다음 날부터 중단) */
+function applyRepeatToTask(cur, on, data) {
+  const st = repeatState();
+  seedDefaultDailyRepeats(st);
+  data = data || cur;
+  if (on) {
+    let tpl = cur.repeatSourceId ? repeatTemplateById(st, cur.repeatSourceId) : null;
+    if (!tpl) {
+      tpl = { id: uid('rk'), text: data.text, tier: data.tier, cat: data.cat, due: data.due || '', created: Date.now() };
+      st.templates.push(tpl);
+    } else {
+      tpl.text = data.text; tpl.tier = data.tier; tpl.cat = data.cat; tpl.due = data.due || '';
+    }
+    tpl.lastSpawnedDate = cur.date || todayStr();
+    cur.dailyRepeat = true;
+    cur.repeatSourceId = tpl.id;
+  } else {
+    if (cur.repeatSourceId) st.templates = st.templates.filter(function (x) { return x.id !== cur.repeatSourceId; });
+    delete cur.dailyRepeat;
+    delete cur.repeatSourceId;
+  }
+  saveRepeatState(st);
+  return st;
 }
 
 function toggleTask(id) {
@@ -5118,6 +5294,30 @@ function applyPriorityChoice(tier, rank) {
 function deleteTask(id) {
   const t = getItem('task', id);
   if (!t) return;
+  /* v6.3.0 · 매일 반복 항목을 삭제하면 반복도 함께 멈춥니다 (되돌리기로 둘 다 복구) */
+  if (t.dailyRepeat || t.repeatSourceId) {
+    confirmDialog({
+      title: '할 일 삭제',
+      message: '“' + t.text + '” 항목을 삭제할까요?\n매일 반복도 함께 멈춰요. 삭제해도 바로 ‘되돌리기’로 살릴 수 있어요.',
+      okText: '삭제', danger: true,
+      onOk: () => {
+        const snapT = snapItem('task', id);
+        const stBefore = getRaw(KEYS.repeat);
+        const st = repeatState();
+        st.templates = st.templates.filter(x => x.id !== t.repeatSourceId);
+        saveRepeatState(st);
+        removeItem('task', id);
+        render();
+        toastUndo('할 일을 삭제하고 매일 반복을 멈췄어요', '되돌리기', () => {
+          restoreSnap(snapT);
+          if (stBefore != null) setRaw(KEYS.repeat, stBefore); else delRaw(KEYS.repeat);
+          render();
+          toast('되돌렸어요');
+        });
+      }
+    });
+    return;
+  }
   confirmDialog({
     title: '할 일 삭제',
     message: '“' + t.text + '” 항목을 삭제할까요?\n삭제해도 바로 ‘되돌리기’로 살릴 수 있어요.',
@@ -5284,7 +5484,8 @@ function addHomeQuickTask() {
 
 function openTaskModal(id) {
   const editing = id ? getItem('task', id) : null;
-  const t = editing || { text: '', tier: 2, cat: TAXONOMY.taskCats[0], date: UI.taskDate, due: '' };
+  const t = editing || { text: '', tier: 2, cat: TAXONOMY.taskCats[0], date: UI.taskDate, due: '', dailyRepeat: false };
+  const repOn = !!(editing && (editing.dailyRepeat || editing.repeatSourceId));
   const cats = TAXONOMY.taskCats.indexOf(t.cat) === -1 && t.cat ? [t.cat].concat(TAXONOMY.taskCats) : TAXONOMY.taskCats;
   const body = `
     <form id="mform" class="mform" autocomplete="off">
@@ -5297,6 +5498,13 @@ function openTaskModal(id) {
         <div class="field"><label for="fDate">날짜</label><input id="fDate" type="date" class="input" value="${esc(t.date || UI.taskDate)}"></div>
         <div class="field"><label for="fDue">마감 시간 (선택)</label><input id="fDue" type="time" class="input" value="${esc(t.due || '')}"></div>
       </div>
+      <div class="rep-field" role="group" aria-labelledby="fRepeatLbl">
+        <div class="rep-field-txt">
+          <span class="rep-field-k" id="fRepeatLbl">반복</span>
+          <span class="rep-field-h">켜 두면 다음 날에도 자동으로 오늘 할 일에 올라와요</span>
+        </div>
+        <button type="button" class="rep-toggle" id="fRepeat" role="switch" aria-checked="${repOn ? 'true' : 'false'}" aria-labelledby="fRepeatLbl fRepeatState"><span class="rep-toggle-dot" aria-hidden="true"></span><span class="rep-toggle-t">매일 반복</span><span class="rep-toggle-st" id="fRepeatState">${repOn ? '켜짐' : '꺼짐'}</span></button>
+      </div>
       <div class="modal-foot">
         <button type="button" class="btn ghost" data-modal-close>취소</button>
         <button type="submit" class="btn">${editing ? '저장' : '추가'}</button>
@@ -5305,6 +5513,13 @@ function openTaskModal(id) {
 
   openModal(editing ? '할 일 수정' : '새 할 일 추가', body, {
     onMount(sheet) {
+      const repBtn = $('#fRepeat', sheet);
+      if (repBtn) repBtn.addEventListener('click', function () {
+        const on = repBtn.getAttribute('aria-checked') !== 'true';
+        repBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+        const st = $('#fRepeatState', sheet);
+        if (st) st.textContent = on ? '켜짐' : '꺼짐';
+      });
       $('#mform', sheet).addEventListener('submit', ev => {
         ev.preventDefault();
         const text = $('#fText', sheet).value.trim();
@@ -5316,18 +5531,23 @@ function openTaskModal(id) {
           date: $('#fDate', sheet).value || UI.taskDate,
           due: $('#fDue', sheet).value || ''
         };
+        const wantRepeat = repBtn ? repBtn.getAttribute('aria-checked') === 'true' : false;
         if (editing) {
           const cur = getItem('task', id) || t;
+          const wasRepeat = !!(cur.dailyRepeat || cur.repeatSourceId);
           Object.assign(cur, data);
+          if (wantRepeat || wasRepeat) applyRepeatToTask(cur, wantRepeat, data);
           setJ(SCHEMA.task.itemKey(id), cur);
-          closeModal(); render(); toast('저장했어요');
+          closeModal(); render();
+          toast(wantRepeat && !wasRepeat ? '매일 반복을 켰어요' : (!wantRepeat && wasRepeat ? '매일 반복을 껐어요' : '저장했어요'));
         } else {
           const item = Object.assign({ id: uid('t'), done: false, carryCount: 0, seed: false, created: Date.now() }, data);
+          if (wantRepeat) applyRepeatToTask(item, true, data);
           setJ(SCHEMA.task.itemKey(item.id), item);
           insertTaskOrdered(item);
           materializeRanks(item.date, { last: item.id });
           UI.taskDate = item.date;
-          closeModal(); render(); toast('할 일을 추가했어요');
+          closeModal(); render(); toast(wantRepeat ? '매일 반복 할 일을 추가했어요' : '할 일을 추가했어요');
         }
       });
     }
@@ -7367,7 +7587,7 @@ function deleteMemo(id) {
 
 /* =====================================================================
  * SECTION 02 · 개인 연구  (주간 습관 바 · 나눔용 인사이트 카드)
- *   · 주간 습관: 성경 읽기 / 집회 준비 / 동영상 / 개인 연구
+ *   · 주간 습관(v6.3.0 7종): 성경읽기 (30분) / 기도 (30분) / 집회준비 (30분) / 연설준비 (3시간) / 가족 숭배(월) / 개인 연구 / 동영상 · 1개
  *   · 카드 필드: 주제 · 성구 · 분류 · 핵심 교훈·적용 · 나눔 한 줄 · 태그 · 고정
  * ===================================================================== */
 function sortStudies(list) {
@@ -7519,12 +7739,12 @@ function weekHabitHtml() {
   }).join('');
   const wkMemo = getRaw(KEYS.wkNote(wkKey)) || '';
   const wkTotal = dates.reduce((a, d) => a + TAXONOMY.studyHabits.filter(hb => habitChecked(hmap[d], hb.k)).length, 0);
-  /* v5.2.5 · 요일 전용(가족 숭배=월요일)은 그 창의 월요일 칸만 분모에 넣는다 → v6.1.0 4종×7일 + 월요일 1 = 29 */
+  /* v5.2.5 · 요일 전용(가족 숭배=월요일)은 그 창의 월요일 칸만 분모에 넣는다 → v6.3.0 6종×7일 + 월요일 1 = 43 */
   const wkMax = dates.reduce((a, d) => a + TAXONOMY.studyHabits.filter(hb => habitAllowedOn(hb, d)).length, 0);
 
   return '<section class="card habit-card" aria-label="개인 연구 7일 루틴">'
     + '<div class="habit-head">'
-    +   '<div><h2 class="card-title">🌱 주간 성서 읽기 · 집회 준비 루틴</h2><p class="card-sub">' + (atToday ? '오늘부터 7일 · ' : '지난 기록 · ') + rangeLabel + ' · ' + wkTotal + ' / ' + wkMax + '회</p></div>'
+    +   '<div><h2 class="card-title">🌱 주간 영적 루틴</h2><p class="card-sub">' + (atToday ? '오늘부터 7일 · ' : '지난 기록 · ') + rangeLabel + ' · ' + wkTotal + ' / ' + wkMax + '회</p></div>'
     +   '<div class="week-nav">'
     +     '<button type="button" class="icon-btn" data-act="week-prev" aria-label="이전 7일"' + (atFirst ? ' disabled' : '') + '>◀</button>'
     +     '<button type="button" class="icon-btn" data-act="week-next" aria-label="다음 7일"' + (atToday ? ' disabled' : '') + '>▶</button>'
@@ -8719,6 +8939,7 @@ function sanitizeItem(type, it) {
   const base = { id, seed: sBool(it.seed), created: Number(it.created) || 0 };
   if (type === 'task') {
     const text = sStr(it.text, 200).trim(); if (!text) return null;
+    const repeatSourceId = safeId(String(it.repeatSourceId == null ? '' : it.repeatSourceId));
     return Object.assign(base, {
       text,
       tier: [1, 2, 3].indexOf(Number(it.tier)) >= 0 ? Number(it.tier) : 2,
@@ -8728,7 +8949,10 @@ function sanitizeItem(type, it) {
       done: sBool(it.done), doneAt: Number(it.doneAt) || null,
       carryCount: sInt(it.carryCount, 0, 9999, 0),
       rank: sInt(it.rank, 0, 9999, 0),
-      lastCarryDate: sDate(it.lastCarryDate)
+      lastCarryDate: sDate(it.lastCarryDate),
+      /* v6.3.0 · 매일 반복 호환 — dailyRepeat·repeatSourceId를 백업/복원에서도 그대로 보존 */
+      dailyRepeat: sBool(it.dailyRepeat) || !!repeatSourceId,
+      repeatSourceId: repeatSourceId
     });
   }
   if (type === 'svc') {
@@ -8859,6 +9083,7 @@ function validateBackup(obj) {
   if (obj.coPrep != null && (typeof obj.coPrep !== 'object' || Array.isArray(obj.coPrep))) return { ok: false, reason: '순회감독자 기록 형식이 올바르지 않아요.' };
   if (obj.myWork != null && (!Array.isArray(obj.myWork) || obj.myWork.length > 500)) return { ok: false, reason: '내 업무 기록 형식이 올바르지 않아요.' };
   if (obj.talkPractice != null && (typeof obj.talkPractice !== 'object' || Array.isArray(obj.talkPractice))) return { ok: false, reason: '연습 체크 기록 형식이 올바르지 않아요.' };
+  if (obj.repeats != null && (typeof obj.repeats !== 'object' || Array.isArray(obj.repeats))) return { ok: false, reason: '매일 반복 설정 형식이 올바르지 않아요.' };
   return { ok: true };
 }
 
@@ -8878,6 +9103,7 @@ function buildBackupObject() {
     coPrep: { qual: {}, instr: getJ('co_prep_instr', null) },
     myWork: mwItems(),
     talkPractice: tpAll(),
+    repeats: repeatState(),
     collections: {}
   };
   CO.qualDefs.forEach(d => { const raw = getRaw(CO.qualPrefix + d.k); if (raw != null) data.coPrep.qual[d.k] = raw; });
@@ -8970,6 +9196,7 @@ function restoreBackup(obj, opts) {
     if (!(obj.coPrep && obj.coPrep.instr)) delRaw('co_prep_instr');
     if (!Array.isArray(obj.myWork)) delRaw(MW_KEY);
     if (!obj.talkPractice) delRaw(TP_KEY);
+    if (!obj.repeats) delRaw(KEYS.repeat);
   }
 
   COLLECTIONS.forEach(type => {
@@ -9074,6 +9301,12 @@ function restoreBackup(obj, opts) {
       if (arr) by[id] = arr;
     });
     setJ(TP_KEY, { v: 1, byTalk: by });
+  }
+  /* v6.3.0 · 매일 반복 템플릿 (백업에 있으면 검증해 복원, 없으면 그대로 둠) */
+  if (obj.repeats && typeof obj.repeats === 'object' && !Array.isArray(obj.repeats)) {
+    const rs = sanitizeRepeatState(obj.repeats);
+    rs.seeded = true;
+    saveRepeatState(rs);
   }
   if (obj.cfg && typeof obj.cfg === 'object') {
     if (Number(obj.cfg.goalMin) > 0 && Number(obj.cfg.goalMin) <= 744 * 60) setRaw(KEYS.goal, String(Math.round(Number(obj.cfg.goalMin))));
@@ -10216,7 +10449,7 @@ function reportText(ym) {
   L.push('🔄 재방문 ' + r.revisitN + '건 · 성서연구 ' + r.studyN + '건 / 월 목표 ' + r.studyGoalN + '건' + (r.studyGoalN > 0 ? ' (' + Math.round(r.studyN / r.studyGoalN * 100) + '%)' : ''));
   L.push('🐑 양치는 방문: ' + r.visitTimes + '건 · 대상 ' + r.visitSeenN + '명');
   L.push('🏛️ 지원그룹 확인·방문: 확인·방문 ' + r.broContacted + '명 / 전체 ' + r.broTotal + '명 · 방문 ' + r.broVisits + '건');
-  L.push('📚 개인연구 꾸준함: 성경 읽기 ' + r.habitCounts.read + '일 · 집회 준비 ' + r.habitCounts.meet + '일 · 가족 숭배 ' + r.habitCounts.family + '회 · 개인 연구 ' + r.habitCounts.study + '일 · 기록한 주 ' + r.weeksActive + '/' + r.weeksTotal + '주 · 연구 노트 ' + r.studyNotes + '편');
+  L.push('📚 개인연구 꾸준함: 성경읽기 ' + (r.habitCounts.read || 0) + '일 · 기도 ' + (r.habitCounts.prayer || 0) + '일 · 집회준비 ' + (r.habitCounts.meet || 0) + '일 · 연설준비 ' + (r.habitCounts.talk || 0) + '일 · 가족 숭배 ' + (r.habitCounts.family || 0) + '회 · 개인 연구 ' + (r.habitCounts.study || 0) + '일 · 기록한 주 ' + r.weeksActive + '/' + r.weeksTotal + '주 · 연구 노트 ' + r.studyNotes + '편');
   L.push('✅ 완료한 할 일 ' + r.tasksDone + '건 · 연설 완료 ' + r.talksDone + '편' + (r.talksMonth ? ' (이달 연설 ' + r.talksMonth + '편)' : '') + ' · 저녁 감사 메모 ' + r.eveningN + '건');
   L.push('🌅 감사일기 작성일 ' + r.gratitudeDays + '일 (하루 일기 ' + r.journalDays + '일 · 일기 본문 ' + r.journalNoteDays + '일)');
   L.push('🗂️ 내 업무: 완료 ' + r.mwDoneThis + '건 · 남은 일 ' + r.mwOpen + '건 (전체 ' + r.mwTotal + '건 · 이 달 추가 ' + r.mwCreatedThis + '건 · 예시 제외)');
@@ -10238,7 +10471,7 @@ function reportBodyHtml(ym) {
     row('🔄', '재방문 · 성서연구', '재방문 ' + r.revisitN + '건 · 성서연구 ' + r.studyN + '건', '성서연구 월 목표 ' + r.studyGoalN + '건' + (r.studyGoalN > 0 ? ' · 달성률 ' + Math.round(r.studyN / r.studyGoalN * 100) + '%' : ' · 목표 미설정')),
     row('🐑', '양치는 방문', r.visitTimes + '건', '방문한 대상 ' + r.visitSeenN + '명'),
     row('🏛️', '지원그룹 확인 · 방문', '확인·방문 ' + r.broContacted + '명 / ' + r.broTotal + '명', '방문 기록 ' + r.broVisits + '건 · ' + r.roomTotal + '개 방'),
-    row('📚', '개인연구 · 집회 준비 · 가족 숭배', '기록한 주 ' + r.weeksActive + ' / ' + r.weeksTotal + '주 · ' + r.habitDays + '일', '성경 읽기 ' + hc.read + '일 · 집회 준비 ' + hc.meet + '일 · 가족 숭배 ' + hc.family + '회 · 개인 연구 ' + hc.study + '일 · 동영상 ' + hc.video + '일 · 연구 노트 ' + r.studyNotes + '편'),
+    row('📚', '개인연구 · 매일 루틴', '기록한 주 ' + r.weeksActive + ' / ' + r.weeksTotal + '주 · ' + r.habitDays + '일', '성경읽기 ' + hc.read + '일 · 기도 ' + hc.prayer + '일 · 집회준비 ' + hc.meet + '일 · 연설준비 ' + hc.talk + '일 · 가족 숭배 ' + hc.family + '회 · 개인 연구 ' + hc.study + '일 · 동영상 ' + hc.video + '일 · 연구 노트 ' + r.studyNotes + '편'),
     row('✅', '완료한 일 · 연설 · 저녁 메모', '할 일 ' + r.tasksDone + '건 · 연설 완료 ' + r.talksDone + '편 · 저녁 메모 ' + r.eveningN + '건', '할 일 완료 ' + r.tasksDone + ' / ' + r.tasksAll + '건' + (r.talksMonth ? ' · 이달 발표 연설 ' + r.talksMonth + '편' : '') + ' · 감사 메모 ' + r.eveningN + '일'),
     row('🌅', '감사일기 작성일', r.gratitudeDays + '일', '하루 일기 ' + r.journalDays + '일 · 일기 본문 ' + r.journalNoteDays + '일 · 저녁 감사 메모 ' + r.eveningN + '일'),
     row('🗂️', '내 업무', '완료 ' + r.mwDoneThis + '건 · 남은 일 ' + r.mwOpen + '건', '전체 ' + r.mwTotal + '건 · 이 달 추가 ' + r.mwCreatedThis + '건 · 예시 항목 제외'),
@@ -10649,6 +10882,8 @@ function render() {
   if (UI._today !== today) {
     if (UI.taskDate === UI._today) UI.taskDate = today;
     UI._today = today;
+    /* v6.3.0 · 날짜가 바뀌면 매일 반복 항목의 오늘 사본을 채운다 (이미 있으면 중복 생성 안 함) */
+    try { spawnDailyRepeats(today); } catch (e) {}
   }
 
   /* active nav states — mobile ‘홈’ tab stays lit while on 순회감독자 */
@@ -12288,6 +12523,8 @@ function svcSparkCardHtml(month) {
   /* 1. Gentle sample data — only for sections that have never been saved */
   seedIfEmpty();
   seedCoIfEmpty();
+  /* v6.3.0 · 매일 반복 — 기본 4종을 한 번만 템플릿에 넣고, 오늘 몫이 없으면 정확히 1개씩 만든다 (기존 저장값은 그대로) */
+  try { spawnDailyRepeats(todayStr()); } catch (e) {}
 
   /* 2. Device-only UI preferences (sessionStorage, never part of backup) */
   try {
@@ -12325,6 +12562,7 @@ function svcSparkCardHtml(month) {
       const wasToday = UI.taskDate === UI._today;
       UI._today = now;
       if (wasToday) UI.taskDate = now;
+      try { spawnDailyRepeats(now); } catch (e) {}
       const resNow = autoRolloverOn() ? autoCarryTasks() : { count: 0, snap: null };
       render();
       if (resNow.count > 0) undoCarryToast(resNow);
@@ -12342,6 +12580,7 @@ function svcSparkCardHtml(month) {
     if (now !== UI._today) {
       if (UI.taskDate === UI._today) UI.taskDate = now;
       UI._today = now;
+      try { spawnDailyRepeats(now); } catch (e) {}
       const resNow = autoRolloverOn() ? autoCarryTasks() : { count: 0, snap: null };
       render();
       if (resNow.count > 0) undoCarryToast(resNow);
@@ -12456,13 +12695,14 @@ function svcSparkCardHtml(month) {
 const AR_FILTERS = [
   { k: 'all',   label: '전체 습관' },
   { k: 'task',  label: '할 일' },
-  { k: 'read',  label: '성서읽기' },
+  { k: 'read',  label: '성경읽기' },
   { k: 'study', label: '개인연구' },
   { k: 'svc',   label: '야외봉사' }
 ];
 /* v5.2.4 · '주중/주말 집회 예습'을 '집회 예습(mid)'으로 통합 → 5종(meet·video·study·mid·family)
-   v6.1.0 · '집회 예습(mid)' 제외 → 4종(meet·video·study·family). 옛 mid·we 저장값은 읽지 않고 보존만 한다 */
-const AR_NONREAD_HABITS = ['meet', 'video', 'study', 'family'];
+   v6.1.0 · '집회 예습(mid)' 제외 → 5종(meet·video·study·family)
+   v6.3.0 · 개인연구 주간 루틴 7종(성경읽기 read + 비읽기 6종) → 비읽기 6종(prayer·meet·talk·video·study·family). 옛 mid·we 저장값은 읽지 않고 보존만 한다 */
+const AR_NONREAD_HABITS = ['prayer', 'meet', 'talk', 'video', 'study', 'family'];
 let arWeeksCache = [];
 
 function arMd(d) { return (+d.slice(5, 7)) + '/' + (+d.slice(8, 10)); }
@@ -12625,7 +12865,7 @@ function arWeekValueText(m, fk) {
   const v = arWeekValue(m, fk);
   if (v == null) return '기록 없음';
   if (fk === 'task') return '할 일 완료율 ' + v + '% (' + m.taskDone + '/' + m.taskTotal + '건)';
-  if (fk === 'read') return '성서읽기 ' + v + '% (' + m.readDays + '/' + m.routineDays + '일)';
+  if (fk === 'read') return '성경읽기 ' + v + '% (' + m.readDays + '/' + m.routineDays + '일)';
   if (fk === 'study') return '개인연구 ' + v + '% (습관 ' + m.habitChecks + '회 · 노트 ' + m.notes + '편)';
   if (fk === 'svc') return '야외봉사 달성률 ' + v + '% (' + fmtHM(m.svcMin) + ' / 목표 ' + fmtHM(m.svcGoalMin) + ')';
   return '전체 습관 ' + v + '%';
@@ -12648,7 +12888,7 @@ function arWeekDetailInner(weeks, fk, idx) {
   else main = arWeekValueText(m, fk);
   const parts = [];
   parts.push(m.taskPct != null ? '할 일 ' + m.taskPct + '%(' + m.taskDone + '/' + m.taskTotal + ')' : '할 일 —');
-  parts.push(m.readPct != null ? '성서읽기 ' + m.readPct + '%(' + m.readDays + '/' + m.routineDays + '일)' : '성서읽기 —');
+  parts.push(m.readPct != null ? '성경읽기 ' + m.readPct + '%(' + m.readDays + '/' + m.routineDays + '일)' : '성경읽기 —');
   parts.push(m.studyPct != null ? '개인연구 ' + m.studyPct + '%(습관 ' + m.habitChecks + '회·노트 ' + m.notes + '편)' : (m.notes ? '개인연구 —(노트 ' + m.notes + '편)' : '개인연구 —'));
   parts.push(m.svcPct != null ? '야외봉사 ' + m.svcPct + '%(' + fmtHM(m.svcMin) + '/' + fmtHM(m.svcGoalMin) + ')' : '야외봉사 —');
   const sub = (w.future || !m.hasData) ? '' : parts.join(' · ');
@@ -12681,7 +12921,7 @@ function arCopySelectedWeek() {
     w.label + ' (' + w.range + ')',
     '전체 지표(' + arFilterLabel(fk) + '): ' + (w.future ? '예정' : (arWeekValue(m, fk) == null ? '기록 없음' : arWeekValueText(m, fk))),
     '- 할 일: ' + (m.taskPct != null ? m.taskPct + '% (' + m.taskDone + '/' + m.taskTotal + ')' : '기록 없음'),
-    '- 성서읽기: ' + (m.readPct != null ? m.readPct + '% (' + m.readDays + '/' + m.routineDays + '일)' : '기록 없음'),
+    '- 성경읽기: ' + (m.readPct != null ? m.readPct + '% (' + m.readDays + '/' + m.routineDays + '일)' : '기록 없음'),
     '- 개인연구: ' + (m.studyPct != null ? m.studyPct + '% (습관 ' + m.habitChecks + '회 · 노트 ' + m.notes + '편)' : (m.notes ? '노트 ' + m.notes + '편' : '기록 없음')),
     '- 야외봉사: ' + (m.svcPct != null ? m.svcPct + '% (' + fmtHM(m.svcMin) + ' / ' + fmtHM(m.svcGoalMin) + ')' : '기록 없음')
   ];
@@ -12871,7 +13111,7 @@ function arSummaryText(d) {
   if (!d.hasAny) return esc(mm) + '에는 아직 저장된 기록이 없어요. 기록이 쌓이면 가장 잘한 영역과 다음 달에 보완할 영역을 짚어 드려요.';
   const items = [];
   if (d.taskTotal > 0 && d.taskPct != null) items.push({ name: '할 일 완료율', pct: d.taskPct });
-  if (d.routineDays > 0 && d.readPct != null) items.push({ name: '성서읽기 실천', pct: d.readPct });
+  if (d.routineDays > 0 && d.readPct != null) items.push({ name: '성경읽기 실천', pct: d.readPct });
   if (d.routineDays > 0 && d.studyHabitPct != null) items.push({ name: '개인연구 습관', pct: d.studyHabitPct });
   items.push({ name: '야외봉사 달성률', pct: d.svcPct });
   items.sort(function (a, b) { return b.pct - a.pct; });
@@ -12903,8 +13143,8 @@ function arKpiHtml(d) {
     + '<span class="ar-hero-s">' + (d.taskTotal ? ('이 달 등록한 할 일 ' + d.taskTotal + '건 중 ' + d.taskDone + '건을 마쳤어요' + (pct === 100 ? ' · 모두 완료' : '')) : '이 달에는 등록된 할 일이 없어요') + '</span>'
     + '</div></div>';
   const cards = [];
-  cards.push('<div class="ar-kpi"><span class="ar-kpi-k">성서읽기 실천일</span><span class="ar-kpi-v">' + d.readDays + '일 <small>/ ' + d.dim + '일</small></span><span class="ar-kpi-s">' + (d.routineDays ? ('실천율 ' + d.readPct + '% · 기록 기준 ' + d.routineDays + '일') : '주간 루틴은 2027년 1월 1일부터 시작돼요') + '</span></div>');
-  cards.push('<div class="ar-kpi"><span class="ar-kpi-k">개인연구 기록</span><span class="ar-kpi-v">' + d.notes + '편</span><span class="ar-kpi-s">' + (d.routineDays ? ('주간 습관 체크 ' + d.habitChecks + '회 · 집회 준비·묵상 노트') : '집회 준비·묵상 노트 · 주간 습관은 2027년 1월 1일부터') + '</span></div>');
+  cards.push('<div class="ar-kpi"><span class="ar-kpi-k">성경읽기 실천일</span><span class="ar-kpi-v">' + d.readDays + '일 <small>/ ' + d.dim + '일</small></span><span class="ar-kpi-s">' + (d.routineDays ? ('실천율 ' + d.readPct + '% · 기록 기준 ' + d.routineDays + '일') : '주간 루틴은 2027년 1월 1일부터 시작돼요') + '</span></div>');
+  cards.push('<div class="ar-kpi"><span class="ar-kpi-k">개인연구 기록</span><span class="ar-kpi-v">' + d.notes + '편</span><span class="ar-kpi-s">' + (d.routineDays ? ('주간 습관 체크 ' + d.habitChecks + '회 · 집회준비·묵상 노트') : '집회준비·묵상 노트 · 주간 습관은 2027년 1월 1일부터') + '</span></div>');
   cards.push('<div class="ar-kpi"><span class="ar-kpi-k">야외봉사 시간 · 달성률</span><span class="ar-kpi-v">' + fmtHM(d.totalMin) + ' <small>' + d.svcPct + '%</small></span><div class="ar-kpi-bar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, d.svcPct)) + '%"></i></div><span class="ar-kpi-s">월 목표 ' + fmtHM(d.goal) + ' · 기록 ' + d.svcDays + '일</span></div>');
   cards.push('<div class="ar-kpi"><span class="ar-kpi-k">양치는 방문</span><span class="ar-kpi-v">완료 ' + d.visitDone + '건</span><span class="ar-kpi-s">예정 ' + d.visitPlan + '건 · 방문 대상 ' + d.visitPeople + '명 / 전체 ' + d.visitTotal + '명</span></div>');
   cards.push('<div class="ar-kpi"><span class="ar-kpi-k">내 업무</span><span class="ar-kpi-v">완료 ' + d.mwDone + '건</span><span class="ar-kpi-s">' + (d.mwTotal ? ('남은 일 ' + d.mwOpen + '건 · 전체 ' + d.mwTotal + '건') : '내 업무에 등록된 항목이 없어요') + '</span></div>');
@@ -12949,7 +13189,7 @@ function arMonthTableHtml(ym, d) {
     + '<td class="ar-num">' + (d.routineDays ? d.readDays + '/' + d.routineDays + '일' : '—') + '</td>'
     + '<td class="ar-num">' + fmtHM(d.totalMin) + '</td><td class="ar-num">' + d.notes + '편</td></tr>';
   return '<div class="ar-table-wrap"><table class="ar-table">'
-    + '<thead><tr><th scope="col">주차</th><th scope="col">계획</th><th scope="col">완료</th><th scope="col">달성률</th><th scope="col">성서읽기</th><th scope="col">봉사</th><th scope="col">연구</th></tr></thead>'
+    + '<thead><tr><th scope="col">주차</th><th scope="col">계획</th><th scope="col">완료</th><th scope="col">달성률</th><th scope="col">성경읽기</th><th scope="col">봉사</th><th scope="col">연구</th></tr></thead>'
     + '<tbody>' + rows + totalRow + '</tbody></table></div>';
 }
 
@@ -12981,7 +13221,7 @@ function arRootHtml(ex) {
   let emptyMsg = '';
   if (!dataWeeks) {
     if (year > curY) emptyMsg = year + '년은 아직 오지 않은 해예요. 1월 1일부터 기록이 쌓이면 이 그래프에 바로 나타나요.';
-    else if (year < 2027) emptyMsg = year + '년에는 저장된 실천 기록이 없어요. 주간 성서읽기·개인연구 루틴은 2027년 1월 1일부터 시작돼요.';
+    else if (year < 2027) emptyMsg = year + '년에는 저장된 실천 기록이 없어요. 주간 성경읽기·개인연구 루틴은 2027년 1월 1일부터 시작돼요.';
     else emptyMsg = year + '년에는 아직 ‘' + fLabel + '’ 기록이 없어요. 기록이 쌓이는 대로 주별 막대가 채워져요.';
   }
   const chips = ex ? '' : ('<div class="ar-fchips" role="group" aria-label="습관 영역 선택">'
