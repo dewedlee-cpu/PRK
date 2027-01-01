@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="영적 스케줄">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2NDRCOTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjNUE0MzhBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRENTA5MyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgcng9IjIyNCIgZmlsbD0idXJsKCNiZykiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNTEyIDM2MCBDIDQ1MiAzMTQgMzYwIDI5NiAyNjAgMzAyIEwgMjYwIDY0NiBDIDM2MCA2NDAgNDUyIDY2MCA1MTIgNzA2Ii8+CiAgICA8cGF0aCBkPSJNNTEyIDM2MCBDIDU3MiAzMTQgNjY0IDI5NiA3NjQgMzAyIEwgNzY0IDY0NiBDIDY2NCA2NDAgNTcyIDY2MCA1MTIgNzA2Ii8+CiAgICA8cGF0aCBkPSJNNTEyIDM2MCBMIDUxMiA3MDYiLz4KICA8L2c+CiAgPHBhdGggZD0iTTY0NiAzMDYgTCA2NDYgNTM0IEwgNjc4IDQ5OCBMIDcxMCA1MzQgTCA3MTAgMzAyIFoiIGZpbGw9IiNGRkZGRkYiLz4KPC9zdmc+Cg==">
-<link rel="manifest" href="manifest.webmanifest">
 <title>하나님의 뜻을 행하는 사람은 영원히 남아 있습니다</title>
 <style>
 :root{
@@ -3777,7 +3777,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
         <button type="button" class="top-btn" id="railReload" aria-label="저장 후 새로고침"><span class="ic" data-ic="reload" aria-hidden="true"></span><span>새로고침</span></button>
         <button type="button" class="top-btn" id="railTheme" aria-label="다크 테마로 바꾸기"><span class="ic" data-ic="moon" aria-hidden="true"></span><span>다크</span></button>
       </div>
-      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.3.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
+      <div class="note">모든 기록은 이 기기의 미니앱 저장소에만 자동 저장돼요.<br>영적 스케줄 v6.3.1 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</div>
     </div>
   </aside>
 
@@ -3796,7 +3796,7 @@ svg.chart .bar.sel{fill:var(--chart-sel)}
       </div>
     </header>
     <main class="view" id="view" tabindex="-1"></main>
-    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.3.0 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
+    <footer class="foot" id="foot">하나님의 뜻을 행하는 사람은 영원히 남아 있습니다 · 영적 스케줄 v6.3.1 · 프랭클린 우선순위 · 로컬 전용 · 추적 0</footer>
   </div>
 
   <nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
@@ -3827,7 +3827,7 @@ const APP_CONFIG = {
   appName: '영적 스케줄',
   tagline: '영적 스케줄 · 파이오니아·장로 대시보드',
   motto: '하나님의 뜻을 행하는 사람은 영원히 남아 있습니다',
-  version: '6.3.0',
+  version: '6.3.1',
   backupSchema: 'spiritual-schedule',
   backupVersion: 2,
   defaultGoalMin: 50 * 60,            // 50시간 (정규 파이오니아 기본값)
@@ -4811,8 +4811,20 @@ function restoreTasksSnap(s) {
 function autoRolloverOn() { return getRaw(KEYS.autoRollover) === '1'; }
 function pastUnfinishedTasks() {
   const today = todayStr();
+  /* v6.3.1 · 활성 매일 반복 템플릿(또는 오늘 이미 같은 repeatSourceId 사본이 있는 항목)의 지난 미완료 사본은
+     이월 배너·자동 이월에서 제외해 매일 아침 중복 할 일이 쌓이지 않게 한다 (어제 원본 기록은 보존) */
+  const activeTpl = {};
+  repeatState().templates.forEach(function (tpl) { if (tpl && tpl.id) activeTpl[tpl.id] = true; });
+  const todayRep = {};
+  allOf('task').forEach(function (t) {
+    if (t && t.date === today && t.repeatSourceId) todayRep[t.repeatSourceId] = true;
+  });
   return allOf('task')
-    .filter(t => t && !t.done && t.date && t.date < today)
+    .filter(function (t) {
+      if (!t || t.done || !t.date || t.date >= today) return false;
+      if (t.dailyRepeat && t.repeatSourceId && (activeTpl[t.repeatSourceId] || todayRep[t.repeatSourceId])) return false;
+      return true;
+    })
     .sort(function (a, b) {
       return a.date.localeCompare(b.date)
         || tierOf(a) - tierOf(b)
@@ -4822,15 +4834,21 @@ function pastUnfinishedTasks() {
 }
 function carryTasksToToday(list) {
   const today = todayStr();
+  const todayRep = {};
+  allOf('task').forEach(function (t) {
+    if (t && t.date === today && t.repeatSourceId) todayRep[t.repeatSourceId] = true;
+  });
   const firstIds = [];
   (list || []).forEach(function (t) {
     const fresh = getItem('task', t.id);
     if (!fresh || fresh.done || !fresh.date || fresh.date >= today) return;
+    if (fresh.dailyRepeat && fresh.repeatSourceId && todayRep[fresh.repeatSourceId]) return;
     fresh.date = today;
     fresh.carryCount = (fresh.carryCount || 0) + 1;
     fresh.lastCarryDate = today;
     fresh.rank = 0;
     setJ(SCHEMA.task.itemKey(fresh.id), fresh);
+    if (fresh.repeatSourceId) todayRep[fresh.repeatSourceId] = true;
     firstIds.push(fresh.id);
   });
   if (firstIds.length) materializeRanks(today, { first: firstIds });
